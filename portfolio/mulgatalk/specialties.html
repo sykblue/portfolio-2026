@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지역특산물 · 물가톡</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316a34a'/%3E%3Cpath d='M8 25c0-10 6-17 18-17 0 11-6 17-16 17z' fill='%23fff'/%3E%3Cpath d='M8 25 18 14' stroke='%2315803d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body data-page="specialties">
+<div id="site-header"></div>
+<header class="page-head"><div class="wrap"><h1>지역특산물</h1><p>지도에서 지역을 고르면 그 지역의 특산물을 사진과 함께 보여 줍니다. 카드의 '자세히 보기'를 누르면 고르는 법, 보관법, 먹는 법까지 볼 수 있어요.</p></div></header>
+<main><div class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="지역 선택"></div>
+  <div class="split">
+    <div id="map" role="region" aria-label="특산물 지도"></div>
+    <div class="cards" id="cards" aria-busy="true"><div class="sp sp-skel" aria-hidden="true"><div class="sp-top"><span class="skel sp-img"></span><div class="sp-body"><span class="skel" style="height:18px;width:60%"></span><span class="skel" style="height:14px;width:35%;margin-top:8px"></span><span class="skel" style="height:12px;margin-top:10px"></span><span class="skel" style="height:12px;width:80%;margin-top:6px"></span></div></div></div><div class="sp sp-skel" aria-hidden="true"><div class="sp-top"><span class="skel sp-img"></span><div class="sp-body"><span class="skel" style="height:18px;width:60%"></span><span class="skel" style="height:14px;width:35%;margin-top:8px"></span><span class="skel" style="height:12px;margin-top:10px"></span><span class="skel" style="height:12px;width:80%;margin-top:6px"></span></div></div></div><div class="sp sp-skel" aria-hidden="true"><div class="sp-top"><span class="skel sp-img"></span><div class="sp-body"><span class="skel" style="height:18px;width:60%"></span><span class="skel" style="height:14px;width:35%;margin-top:8px"></span><span class="skel" style="height:12px;margin-top:10px"></span><span class="skel" style="height:12px;width:80%;margin-top:6px"></span></div></div></div><div class="sp sp-skel" aria-hidden="true"><div class="sp-top"><span class="skel sp-img"></span><div class="sp-body"><span class="skel" style="height:18px;width:60%"></span><span class="skel" style="height:14px;width:35%;margin-top:8px"></span><span class="skel" style="height:12px;margin-top:10px"></span><span class="skel" style="height:12px;width:80%;margin-top:6px"></span></div></div></div></div>
+  </div>
+</div></main>
+<div id="site-footer"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/live.js"></script>
+<script src="assets/specials.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

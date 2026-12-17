@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- ===== Meta & SEO ===== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>프론트엔드 개발자 강상윤</title>
+  <meta name="description" content="프론트엔드 개발자 강상윤의 포트폴리오. 1차 Hairline Lab과 2차 냅다를 문제, 판단, 과정, 결과, 배운 점 순서로 정리했습니다.">
+  <link rel="canonical" href="https://portfolio-2026-guide.vercel.app/">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="강상윤 포트폴리오">
+  <meta property="og:title" content="프론트엔드 개발자 강상윤">
+  <meta property="og:description" content="1차 Hairline Lab과 2차 냅다를 문제, 판단, 과정, 결과, 배운 점 순서로 정리했습니다.">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico">
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+  <!-- 구조화 데이터(SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"강상윤",
+    "jobTitle":"프론트엔드 개발자",
+    "email":"mailto:scpo2887@gmail.com",
+    "url":"https://portfolio-2026-guide.vercel.app/",
+    "sameAs":[
+      "https://github.com/sykblue"
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="site.css">
+</head>
+
+<body>
+  <a href="#main" class="skip-nav">본문 바로가기</a>
+
+  <nav class="site-nav" aria-label="주요 메뉴">
+    <div class="inner">
+      <a class="wordmark" href="#top">강상윤</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">메뉴</button>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="#projects">프로젝트</a>
+        <a class="nav-link" href="#profile">소개</a>
+        <a class="nav-link" href="#skills">기술</a>
+        <a class="nav-link" href="#activities">대외활동</a>
+        <a class="nav-link" href="#education">학력</a>
+        <a class="nav-link" href="#contact">연락처</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="inner hero-grid">
+      <div class="hero-text">
+        <h1><span class="hero-role">프론트엔드 개발자</span> 강상윤</h1>
+        <p class="hero-description"><span>데이터를 사용자가 바로 이해하는 화면으로 만듭니다.</span> <span>화면에 필요한 서버와 DB, 배포까지 직접 연결했습니다.</span></p>
+        <p class="hero-links">
+          <a class="btn" href="#projects">프로젝트 보기</a>
+          <a class="hero-link" href="mailto:scpo2887@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%AC%B8%EC%9D%98%5D">scpo2887@gmail.com</a>
+          <a class="hero-link" href="https://github.com/sykblue" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+      <div class="hero-shots">
+        <a class="hero-shot hero-shot-main" href="#projects" data-goto="Hairline Lab"><img src="assets/shots/hairline-1-home.jpg" alt="Hairline Lab 내 대시보드 화면" width="2880" height="1620"></a>
+        <a class="hero-shot hero-shot-sub" href="#projects" data-goto="Hairline Lab"><img src="assets/shots/hairline-3-simulation.jpg" alt="Hairline Lab 변화 미리보기 화면" width="2880" height="1620"></a>
+        <a class="hero-shot hero-shot-phone" href="#projects" data-goto="냅다"><img src="assets/shots/napda-1-start.jpg" alt="냅다 시작 화면"></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+  <section class="band strengths" aria-label="대표 역량">
+    <div class="inner">
+      <ul class="strength-list">
+        <li><h3>분석 결과를 화면으로</h3><p>AI가 사진을 관찰한 결과를 리포트 화면으로 정리하고, 원본과 변화 모습을 좌우로 밀어 비교하는 슬라이더를 만들었습니다.</p><small>근거 <a href="#case-hairline">1차 Hairline Lab</a></small></li>
+        <li><h3>화면 밖까지 연결</h3><p>사진에서 머리카락 영역을 찾는 Flask 서버를 만들고, 화면과 테스트, 배포까지 혼자 했습니다.</p><small>근거 <a href="#case-hairline">1차 Hairline Lab</a></small></li>
+        <li><h3>확인한 뒤 배포</h3><p>문법 검사, 타입 검사, 빌드를 통과한 코드만 운영 사이트에 반영되게 했습니다.</p><small>근거 <a href="#case-napda">2차 냅다</a></small></li>
+      </ul>
+    </div>
+  </section>
+
+    <!-- ===== 프로젝트 ===== -->
+    <section id="projects">
+      <h2 class="sr-only">프로젝트</h2>
+      <div id="projects-container" aria-busy="true"><article class="tile tile-parchment skeleton-card" aria-hidden="true"><div class="inner"><div class="sk sk-line sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line sk-short"></div><div class="sk sk-shot"></div></div></article></div>
+      <noscript><style>.skeleton-card{display:none}</style></noscript>
+    </section>
+
+    <!-- ===== 소개 ===== -->
+    <section id="profile" class="band">
+      <div class="inner">
+      <h2>소개</h2>
+      <div class="about">
+        <div class="about-cols">
+          <article aria-labelledby="about-intro">
+            <h3 id="about-intro">자기소개</h3>
+            <p>분석 결과와 데이터를 사용자가 바로 이해하는 화면을 만드는 일을 해 왔습니다.</p>
+            <p>KT 에이블스쿨, KT CS, 원티드 취업캠프 2기를 거치며 프론트엔드 개발을 이어 왔습니다. 최근 팀 프로젝트 <a href="#case-napda">냅다</a>에서는 화면을 서버에 연결하고 프론트 배포를 자동화했습니다.</p>
+            <p>화면에 필요한 뒤쪽 일도 함께 했습니다. <a href="#case-hairline">Hairline Lab</a>에서는 Flask 서버와 사진 처리, 테스트까지 만들었습니다.</p>
+          </article>
+
+          <article aria-labelledby="about-way">
+            <h3 id="about-way">일하는 방식</h3>
+            <ol class="steps">
+              <li><span class="stack-logo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></span><b>데이터 먼저 확인</b><span>백엔드와 API 데이터 형식부터 맞춘 뒤 화면을 짭니다.</span><small>냅다: API 명세에서 자동 생성한 코드로 화면과 서버 연결</small></li>
+              <li><span class="stack-logo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.2h2"/></svg></span><b>실제 화면에서 확인</b><span>360px 휴대폰 크기와 데스크톱에서 직접 눌러 보고 병합합니다.</span><small>냅다: 360×740에서 11가지 동작 확인</small></li>
+              <li><span class="stack-logo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4.5 9.5 9 5"/><path d="M4.5 9.5h9.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><b>흐름 밖 조작도 확인</b><span>뒤로가기, 긴 입력처럼 정해진 흐름 밖의 조작을 따로 돌려 봅니다.</span><small>냅다: 뒤로가기 한 번에 사이트를 벗어나는 문제 발견</small></li>
+              <li><span class="stack-logo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17l-1 3Z"/><path d="m14.5 7.5 3 3"/></svg></span><b>기록 남기기</b><span>확인한 것과 못 한 것을 PR과 커밋에 적습니다.</span><small>냅다 <a href="https://github.com/muzuksazo/nepda.official/pull/62" target="_blank" rel="noopener">PR #62</a></small></li>
+            </ol>
+          </article>
+        </div>
+
+        <article class="about-ai" aria-labelledby="about-ai-title">
+          <h3 id="about-ai-title">AI와 일하는 법</h3>
+          <p>Claude Code에게 코드를 맡기되, 결과는 제가 확인하고 기록합니다.</p>
+          <ul class="ai-list">
+            <li><span class="stack-logo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1M9 10h6M9 13.5h6M9 17h3.5"/></svg></span><b>위임 로그</b><span>맡길 때마다 목표, 프롬프트, 결과, 검증, 확인하지 못한 것을 적습니다.</span><small>냅다 위임 로그</small></li>
+            <li><span class="stack-logo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg></span><b>자동 테스트</b><span>단위 테스트와 Playwright 시나리오 테스트로 AI가 쓴 코드를 다시 확인합니다.</span><small>Hairline Lab: 사용자 흐름 시나리오 11개를 Playwright로 확인</small></li>
+            <li><span class="stack-logo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span><b>배포 후 점검</b><span>배포한 뒤에는 읽기 요청만으로 페이지, 보안 헤더, 비공개 파일 차단을 점검합니다.</span><small>Hairline Lab: 배포 점검 스크립트</small></li>
+            <li><span class="stack-logo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg></span><b>못 한 것도 적기</b><span>직접 돌려 본 것과 확인하지 못한 것을 나눠 PR에 적습니다.</span><small>냅다 PR #62: 실제 휴대폰의 뒤로가기 제스처는 확인하지 못함</small></li>
+          </ul>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- ===== 기술 ===== -->
+    <section id="skills" class="band band-parchment">
+      <div class="inner">
+      <h2>기술</h2>
+      <dl class="rows">
+        <div>
+          <dt>화면</dt>
+          <dd><div class="tech-list"><span class="tech"><img src="assets/logos/react.svg" alt="" width="16" height="16" loading="lazy">React</span><span class="tech"><img src="assets/logos/javascript.svg" alt="" width="16" height="16" loading="lazy">JavaScript</span><span class="tech"><img src="assets/logos/html5.svg" alt="" width="16" height="16" loading="lazy">HTML/CSS</span><span class="tech"><img src="assets/logos/tailwindcss.svg" alt="" width="16" height="16" loading="lazy">Tailwind CSS</span></div></dd>
+        </div>
+        <div>
+          <dt>서버</dt>
+          <dd><div class="tech-list"><span class="tech"><img src="assets/logos/python.svg" alt="" width="16" height="16" loading="lazy">Python</span><span class="tech"><img src="assets/logos/flask.svg" alt="" width="16" height="16" loading="lazy">Flask</span></div>
+          <p class="skill-note">Hairline Lab의 서버를 Flask로 만들었습니다.</p></dd>
+        </div>
+        <div>
+          <dt>공부 중</dt>
+          <dd><div class="tech-list"><span class="tech"><img src="assets/logos/typescript.svg" alt="" width="16" height="16" loading="lazy">TypeScript</span><span class="tech"><img src="assets/logos/nextdotjs.svg" alt="" width="16" height="16" loading="lazy">Next.js</span></div>
+          <p class="skill-note">냅다에서 썼고, 계속 공부하고 있습니다.</p></dd>
+        </div>
+        <div>
+          <dt>도구</dt>
+          <dd><div class="tech-list"><span class="tech"><img src="assets/logos/github.svg" alt="" width="16" height="16" loading="lazy">Git, GitHub</span><span class="tech"><img src="assets/logos/githubactions.svg" alt="" width="16" height="16" loading="lazy">GitHub Actions</span><span class="tech"><img src="assets/logos/vercel.svg" alt="" width="16" height="16" loading="lazy">Vercel</span><span class="tech"><img src="assets/logos/playwright.svg" alt="" width="16" height="16" loading="lazy">Playwright</span><span class="tech"><img src="assets/logos/claude.svg" alt="" width="16" height="16" loading="lazy">Claude Code</span><span class="tech"><img src="assets/logos/figma.svg" alt="" width="16" height="16" loading="lazy">Figma</span></div></dd>
+        </div>
+      </dl>
+      </div>
+    </section>
+
+    <!-- ===== 대외활동 ===== -->
+    <section id="activities" class="band">
+      <div class="inner">
+      <h2>대외활동</h2>
+      <dl class="rows wide">
+        <div>
+          <dt><time datetime="2023-05-12">2023.05.12 ~ 2023.11.27</time></dt>
+          <dd><h3>K 해커톤 장려상, AS ONE 팀</h3><p>Unity 개발 보조: 도시 에셋 통합, VR 렌더링 최적화, 데모 빌드 정리</p></dd>
+        </div>
+        <div>
+          <dt><time datetime="2023-03-24">2023.03.24 ~ 2023.12.01</time></dt>
+          <dd><h3>혁신공유대학 메타버스 대회 장려상, 메타BUS 팀</h3><p>Unity 리드개발: 캠퍼스 디지털 트윈 구현, 탐색과 정보 패널 프로토타입, 씬 레이아웃</p></dd>
+        </div>
+        <div>
+          <dt><time datetime="2023-10-01">2023.10.01 ~ 2023.10.03</time></dt>
+          <dd><h3>교내 해커톤 장려상</h3><p>데모 사이트 구성: 웹 데모 설계와 구현, UI 흐름 구성, 시연 안정화</p></dd>
+        </div>
+      </dl>
+      </div>
+    </section>
+
+    <!-- ===== 학력과 교육 ===== -->
+    <section id="education" class="band">
+      <div class="inner">
+      <h2>학력과 교육</h2>
+      <dl class="rows wide">
+        <div><dt>2025.03 ~ 2025.09</dt><dd class="dd-icon"><span class="stack-logo"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg></span><span>KT 에이블스쿨 DX 컨설턴트 트랙 수료</span></dd></div>
+        <div><dt>2018.03 ~ 2025.02</dt><dd class="dd-icon"><span class="stack-logo"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 12v4.2c1.6 1.4 3.4 2.1 5.5 2.1s3.9-.7 5.5-2.1V12M21.5 9.5v5"/></svg></span><span>배재대학교 IT경영정보학과 졸업, 학점 3.39/4.5</span></dd></div>
+        <div><dt>2019.01</dt><dd class="dd-icon"><span class="stack-logo"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.6-1.3 7 4.5-2.4 4.5 2.4-1.3-7"/></svg></span><span>ICDL Professional, 한국생산성본부</span></dd></div>
+      </dl>
+      </div>
+    </section>
+
+    <!-- ===== 연락처 ===== -->
+    <section id="contact" class="band band-parchment">
+      <div class="inner">
+      <h2>연락처</h2>
+      <address>
+        <dl class="rows">
+          <div><dt class="dt-icon"><span class="stack-logo"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>이메일</dt><dd><a href="mailto:scpo2887@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%AC%B8%EC%9D%98%5D">scpo2887@gmail.com</a></dd></div>
+          <div><dt class="dt-icon"><span class="stack-logo"><img src="assets/logos/github.svg" alt="" width="14" height="14" loading="lazy"></span>GitHub</dt><dd><a href="https://github.com/sykblue" target="_blank" rel="noopener noreferrer">github.com/sykblue</a></dd></div>
+        </dl>
+      </address>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner"><p>© 2026 강상윤. 3차 프로젝트 가이드 순서로 정리한 버전입니다. <a href="https://portfolio-2026-mu-eight-37.vercel.app/">다른 프로젝트까지 담은 전체 포트폴리오</a></p></div>
+  </footer>
+
+  <!-- ===== 자세히 보기 창 ===== -->
+  <div id="case-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="case-title">
+    <div class="modal-panel" tabindex="-1">
+      <button id="modal-close" aria-label="닫기">✕</button>
+      <h3 id="case-title"></h3>
+      <p id="case-subtitle"></p>
+      <p id="case-timeline"></p>
+
+      <section class="case-block"><p id="case-brief"></p><p id="case-role" hidden></p></section>
+      <div id="case-sections"></div>
+
+      <section class="case-block case-linkblock"><h4>6. 링크</h4><div id="case-links"></div></section>
+    </div>
+  </div>
+
+  <!-- ===== Scripts ===== -->
+  <script>
+    // ---------- 유틸: 날짜 포맷 ----------
+    function fmtDate(iso){
+      if(!iso) return '';
+      const [y,m,d]=iso.split('-');
+      return `${y}.${m}.${d}`;
+    }
+    function makeTimeline(p){
+      if(!p.devStart || !p.devEnd) return '';
+      const dur = p.devDuration ? `, ${p.devDuration}` : '';
+      return `개발기간: ${fmtDate(p.devStart)} ~ ${fmtDate(p.devEnd)}${dur}`;
+    }
+
+    // ---------- 데이터 ----------
+    const projects = [
+      {
+        key: "hairline",
+        order: "1차 프로젝트",
+        title: "Hairline Lab",
+        shots: [{src:"assets/shots/hairline-1-home.jpg", t:"내 대시보드", d:"관찰 기록과 촬영 전 확인 목록을 첫 화면에 둡니다"}, {src:"assets/shots/hairline-2-analysis.jpg", t:"사진 분석", d:"사진을 올리고 동의하면 관찰 리포트를 받습니다"}, {src:"assets/shots/hairline-3-simulation.jpg", t:"변화 미리보기", d:"가상의 모발 변화를 원본과 겹쳐 비교합니다"}, {src:"assets/shots/hairline-5-training.jpg", t:"로컬 학습", d:"내 사진을 등록해 분류기를 학습시키고 검증 결과를 봅니다"}, {src:"assets/shots/hairline-6-training-guide.jpg", t:"학습 가이드", d:"필요한 사진 수와 준비 순서를 단계별로 안내합니다"}, {src:"assets/shots/hairline-4-guide.jpg", t:"안내", d:"사진 찍는 법과 자주 묻는 질문을 정리했습니다"}],
+        type: "personal",
+        platform: "web",
+        devStart: "2026-10-28",
+        devEnd:   "2026-12-02",
+        stack: ["Flask","JavaScript","MediaPipe","OpenCV","Gemini API","Playwright"],
+        image: "assets/hairline.jpg",
+        link: "https://pr-1-jmuk.vercel.app/",
+        linkText: "사이트 바로가기",
+        achievements: "사진에서 헤어라인과 두피가 보이는 모습을 관찰해 기록하고, 가상의 모발 변화를 원본과 비교해 보는 웹앱입니다. 화면부터 Flask 서버, 사진 처리, 테스트, 배포까지 혼자 만들었습니다.",
+        features: "개인 프로젝트입니다. Claude Code와 함께 만들었고, 직접 확인한 것과 확인하지 못한 것을 개발 기록에 나눠 적었습니다.",
+        case: {
+          subtitle: "개인 프로젝트, Flask와 OpenCV, Gemini 사용",
+          brief: "사진을 올리면 Gemini가 헤어라인과 두피가 보이는 모습을 관찰해 리포트로 정리합니다. 가상의 모발 변화를 원본과 비교해 볼 수도 있습니다. 진단이나 진행 예측은 하지 않고 사진에 보이는 것만 기록합니다.",
+          role: "화면, Flask 서버, 사진 처리, 테스트, Vercel 배포를 혼자 했습니다.",
+          sections: [
+            {h: "1. 문제", items: ["헤어라인이 신경 쓰여 사진을 찍어도, 그 사진에서 무엇을 봐야 하는지 알기 어렵습니다. 얼굴이 나온 사진을 외부 서비스로 보내는 것도 부담입니다.", "그래서 병을 진단하는 도구가 아니라, 사진에 보이는 것을 관찰하고 기록하는 도구로 범위를 정했습니다."]},
+            {h: "2. 내 역할과 판단", items: ["화면, Flask 서버, 사진 처리, 테스트, 배포를 혼자 했습니다.", "진단처럼 보이는 확률, 중증도, 진행 예측은 만들지 않았습니다. 검증하지 않은 숫자를 사용자에게 보여 주면 안 된다고 판단했습니다.", "사진은 사용자가 동의한 뒤에만 외부 AI인 Gemini로 보냅니다. 보내기 전에 촬영 위치처럼 사진 파일에 함께 저장된 정보를 지웁니다.", "서버는 Python으로 만드는 Flask로 정했습니다. 사진에서 머리카락 영역을 찾는 MediaPipe와 OpenCV가 Python 라이브러리이기 때문입니다.", "직접 학습시킨 두피 참고 모델은 전체 정확도가 65.8%였습니다. 모든 사진을 경증이라고만 답해도 나오는 74.1%보다 낮아서, 기본으로 꺼 두고 진단 근거로 쓰지 않았습니다."]},
+            {h: "3. 과정, AI가 한 것", items: ["Claude Code가 화면, Flask 서버, 테스트 코드를 작성했습니다.", "하루 동안 한 일과 막힌 점을 데일리 스크럼 기록으로 정리했습니다."]},
+            {h: "3. 과정, 내가 결정한 것", items: ["무엇을 만들고 무엇을 만들지 않을지를 규칙 문서로 먼저 정했습니다.", "테스트와 실제 서버 확인을 통과한 코드만 받아들였습니다.", "확인하지 못한 것은 확인하지 못했다고 기록에 남겼습니다."]},
+            {h: "3. 과정, 어떻게 만들었나", items: ["머리카락 영역은 MediaPipe 모델로 찾고, 잘못 잡힌 작은 조각은 OpenCV로 걸러 가장 큰 덩어리만 남겼습니다.", "변화 미리보기는 주변 피부색으로 그 영역을 채우고 경계를 흐리게 해서 자연스럽게 보이게 했습니다.", "분석은 응답까지 시간이 걸려서, 제한 시간이 지나면 요청을 자동으로 취소하게 했습니다. 기다리는 동안에는 로딩 화면을 보여 주고 버튼과 입력을 잠가 같은 요청이 두 번 가지 않게 했습니다.", "사진은 서버에 올리기 전에 브라우저에서 형식, 용량, 해상도를 먼저 검사합니다.", "인터넷 주소로 누구나 열 수 있게 Vercel에 올렸습니다."]},
+            {h: "4. 결과", items: ["자동 테스트가 첫날 117개에서 2026-11-03 기준 358개로 늘었습니다.", "가입부터 사진 분석, 변화 미리보기, 다시 로그인까지 사용자 흐름 11가지를 Playwright 자동 테스트로 확인합니다. 코드를 올릴 때마다 GitHub Actions에서 돌아갑니다.", "배포한 사이트에서 가입과 로그인, 사진 분석, 리포트 저장을 쓸 수 있습니다."]},
+            {h: "5. 배운 점", items: ["AI에게 주는 지시문을 다섯 번 고쳤지만, 버전마다 결과가 얼마나 달라졌는지는 실제 사진으로 비교하지 못했습니다. 다음에는 고치기 전에 비교할 사진과 기준부터 정하겠습니다.", "모델 성능은 전체 정확도 하나만 보면 좋아 보일 수 있습니다. 아무 판단도 하지 않는 경우의 점수와 먼저 비교해야 한다는 것을 배웠습니다.", "탈모 진단 정확도를 측정한 프로젝트가 아닙니다. 실제 휴대폰과 카메라에서의 확인도 남아 있습니다."]}
+          ],
+          links: [{href:"https://pr-1-jmuk.vercel.app/", label:"사이트"},{href:"https://github.com/sykblue/PR1", label:"GitHub"}]
+        }
+      },
+      {
+        key: "napda",
+        order: "2차 프로젝트",
+        title: "냅다",
+        phone: true,
+        shots: [{src:"assets/shots/napda-1-start.jpg", t:"시작 화면", d:"제품 정보 입력, 훅 고르기, 촬영 세 단계를 첫 화면에서 안내합니다"}, {src:"assets/shots/napda-2-login.jpg", t:"로그인", d:"Google 계정으로 바로 시작합니다"}, {src:"assets/shots/napda-3-home.jpg", t:"홈", d:"영상 만들기 버튼과 진행 중인 영상의 단계를 함께 보여 줍니다"}, {src:"assets/shots/napda-4-product.jpg", t:"제품 정보 입력", d:"여덟 단계 중 첫 단계로 제품 이름과 한 줄 소개를 받습니다"}, {src:"assets/shots/napda-5-myvideos.jpg", t:"내 영상", d:"진행 중과 완료로 나누고 다음에 할 일을 카드에 적어 둡니다"}, {src:"assets/shots/napda-6-explore.jpg", t:"탐색", d:"A, B, C 유형별로 다른 사람의 훅 영상을 둘러봅니다"}],
+        type: "team",
+        platform: "web",
+        devStart: "2026-11-24",
+        devEnd:   "2026-11-30",
+        stack: ["React","TypeScript","Python","GitHub Actions","Vercel","Playwright"],
+        image: "assets/napda.jpg",
+        imageTall: true,
+        iframeUrl: "https://napda.vercel.app/",
+        link: "https://napda.vercel.app/",
+        linkText: "사이트 바로가기",
+        achievements: "셀러가 제품 정보만 넣으면 숏폼 광고 훅을 만들어 주는 서비스입니다. 저는 C유형 훅 제작과 화면의 API 연결, 프론트 배포 자동화를 맡았습니다.",
+        features: "4명이 함께 만들었습니다. 저는 C유형 훅 제작, 화면과 API 연결, 저장소 구조 정리, 프론트 CI/CD 구성을 했습니다.",
+        case: {
+          subtitle: "팀 프로젝트, 모바일 우선 웹 서비스",
+          brief: "셀러나 소상공인이 제품 정보만 넣으면 A, B, C 세 유형 중에서 광고 훅을 고르고, 30초 안팎의 릴스 영상까지 만들어 주는 서비스입니다.",
+          role: "제품을 직접 보여 주는 C유형 훅 영상 제작, 화면과 서버 연결, 프론트 자동 검사와 배포 구성, 저장소 구조 정리",
+          sections: [
+            {h: "1. 문제", items: ["숏폼 광고는 첫 몇 초가 광고처럼 느껴지면 시청자가 바로 넘깁니다. 직접 광고를 만드는 셀러와 소상공인은 관심을 끄는 첫 장면을 꾸준히 기획할 시간과 비용, 제작 역량이 부족합니다.", "제가 맡은 C유형 훅에는 문제가 하나 더 있었습니다. 영상 AI에 글만 주면 첫 장면의 구도가 만들 때마다 달라졌습니다."]},
+            {h: "2. 내 역할과 판단", items: ["제품을 직접 보여 주는 C유형 훅 영상 제작, 화면과 서버 연결, 프론트 자동 검사와 배포 구성, 저장소 구조 정리를 맡았습니다.", "구도를 글로 설명하는 대신, 3D 도구인 Blender로 구도만 잡은 이미지를 먼저 만들었습니다. 그 이미지를 이미지 AI로 실사처럼 바꾸고, 영상이 그 이미지에서 시작하게 해서 구도를 고정했습니다.", "프론트엔드와 백엔드가 같은 API 명세 파일을 보도록 저장소 하나를 frontend, backend, contracts 폴더로 나눴습니다. API 명세는 화면과 서버가 주고받는 데이터의 약속을 적은 문서입니다.", "파일 258개를 옮기는 작업은 기능 수정과 섞지 않고 따로 커밋했습니다. 문제가 생기면 되돌리기 쉽게 하기 위해서입니다.", "AI 모델은 부를 때마다 비용이 듭니다. 이미 만든 더 긴 영상이 있으면 새로 만들지 않고 앞부분을 쓰게 했습니다.", "다른 팀원의 기능과 겹치는 부분에서는 동작을 바꾸지 않았습니다. 대신 제 기능이 쓰이지 않았다는 사실이 기록에 남게 했습니다."]},
+            {h: "3. 과정, AI가 한 것", items: ["Claude Code가 C유형 훅을 만드는 Python 코드와 테스트를 작성했습니다.", "자동 검사 설정 파일과 폴더 이동 작업을 작성했습니다."]},
+            {h: "3. 과정, 내가 결정한 것", items: ["AI가 손댈 범위를 C유형 폴더 하나로 한정했습니다.", "API 키는 환경 변수로만 읽고 코드와 기록에 남기지 않게 했습니다.", "팀원이 제기한 문제는 사실인지 코드로 먼저 확인한 뒤에 고쳤습니다.", "맡길 때마다 목표, 맡긴 내용, 결과, 검증, 확인하지 못한 것을 위임 로그에 적었습니다."]},
+            {h: "3. 과정, 어떻게 만들었나", items: ["화면을 서버에 연결할 때 요청 코드를 손으로 쓰지 않고, API 명세에서 Orval이라는 도구로 자동 생성한 코드를 썼습니다.", "영상 생성처럼 오래 걸리는 작업은 5초마다 진행 상태를 확인하고, 끝나거나 실패하면 확인을 멈추게 했습니다.", "영상 파일은 용량이 커서 서버를 거치지 않습니다. 서버가 발급한 업로드용 임시 주소로 브라우저가 저장소에 바로 올립니다.", "코드를 올리면 GitHub Actions가 문법 검사, 타입 검사, 빌드를 자동으로 돌립니다. 셋을 모두 통과한 코드만 운영 사이트에 반영됩니다."]},
+            {h: "4. 결과", items: ["2026-11-24부터 11-30까지 제 작업 묶음인 PR 7건이 병합됐고, main 브랜치 기준 커밋은 20건입니다.", "기능 수정 없이 파일 258개를 옮겨 저장소 구조를 정리했습니다.", "C유형 훅을 처음부터 끝까지 만드는 과정을 실제 AI 모델로 돌려 녹화하고, 팀 대시보드의 해당 항목을 통과로 바꿨습니다."]},
+            {h: "5. 배운 점", items: ["영상 AI에 글만 주면 구도를 통제할 수 없습니다. 거친 3D 이미지 한 장을 첫 장면 구도로 주는 것이 지시문을 길게 쓰는 것보다 훨씬 안정적이었습니다.", "큰 폴더 이동은 이동만 하는 커밋으로 나눠야 검토와 되돌리기가 쉽습니다. 다음부터는 이동 직후의 테스트 결과도 커밋 설명에 남기겠습니다.", "다른 사람의 기능과 만나는 지점에서는 내 기능이 조용히 꺼지는 경우를 먼저 찾아 기록으로 남겨야 합니다."]}
+          ],
+          links: [{href:"https://napda.vercel.app/", label:"사이트"},{href:"https://github.com/muzuksazo/nepda.official/pull/62", label:"GitHub PR 62번"}]
+        }
+      }
+    ];
+
+    // ---------- 렌더 ----------
+    const container = document.getElementById('projects-container');
+
+    // 면 색 순서: 연한 면, 어두운 면, 흰 면이 번갈아 나온다
+    const tones = ['parchment','dark','light'];
+
+    // 프로젝트 하나가 고정 무대 하나다. 스크롤하는 동안 오른쪽 화면과 왼쪽 설명이 바뀐다.
+    // 사용 기술: 로고가 있는 기술은 이름 앞에 로고를 붙인다
+    const stackLogos = {'React':'react','TypeScript':'typescript','Python':'python','GitHub Actions':'githubactions','Vercel':'vercel','Playwright':'playwright','Next.js':'nextdotjs','Supabase':'supabase','Flask':'flask','JavaScript':'javascript','HTML':'html5','CSS':'css','MediaPipe':'mediapipe','OpenCV':'opencv','Gemini API':'googlegemini','Three.js':'threedotjs','Blender':'blender','카카오맵 API':'kakao'};
+    function stackItem(name){
+      const logo = stackLogos[name];
+      return `<li>${logo ? `<span class="stack-logo"><img src="assets/logos/${logo}.svg" alt="" width="14" height="14" loading="lazy"></span>` : ''}${name}</li>`;
+    }
+    function stageTemplate(p, idx){
+      const cut = p.achievements.indexOf('. ');
+      const lead = cut < 0 ? p.achievements : p.achievements.slice(0, cut + 1);
+      const meta = [p.type==='team' ? '팀 프로젝트' : '개인 프로젝트', makeTimeline(p).replace('개발기간: ','')].filter(Boolean).join(', ');
+      const steps = p.shots.map((s,i)=>`<li><button type="button" data-step="${i}"${i===0?' aria-current="step"':''}><b>${s.t}</b><span>${s.d}</span></button></li>`).join('');
+      const deck = p.shots.map((s,i)=>`<figure class="stage-shot"><img src="${s.src}" alt="${p.title} ${s.t.endsWith('화면') ? s.t : s.t + ' 화면'}" ${i===0?'':'loading="lazy"'}></figure>`).join('');
+      return `<article id="stage-${p.key}" class="stage tile-${tones[idx % tones.length]}${p.phone ? ' stage-phone' : ''}" style="--n:${p.shots.length}"><div class="stage-pin"><div class="inner stage-grid"><div class="stage-copy"><p class="stage-order">${p.order}</p><h3>${p.title}</h3><p class="tile-lead">${lead}</p><p class="tile-meta">${meta}</p><ol class="stage-steps">${steps}</ol><div class="tile-actions"><button class="btn" data-open-case="${idx}" aria-haspopup="dialog" aria-controls="case-modal">자세히 보기</button>${p.link ? `<a class="btn btn-ghost" href="${p.link}" target="_blank" rel="noopener noreferrer">${p.linkText}</a>` : ''}</div><ul class="tile-stack" aria-label="사용 기술">${p.stack.map(stackItem).join('')}</ul></div><div class="stage-view"><div class="stage-deck">${deck}</div><p class="stage-count" aria-hidden="true">1 / ${p.shots.length}</p></div></div></div></article>`;
+    }
+
+    function renderProjects(){
+      container.removeAttribute('aria-busy');
+      container.innerHTML = projects.map((p,i)=>stageTemplate(p,i)).join('') + `<article class="tile tile-light soon"><div class="inner"><p class="stage-order">최종 프로젝트</p><h3>준비 중</h3><p class="tile-lead">4차 프로젝트에서 채웁니다.</p></div></article>`;
+      document.querySelectorAll('[data-open-case]').forEach(btn=>{
+        btn.addEventListener('click', ()=>openCase(projects[btn.dataset.openCase]));
+      });
+      initStages();
+    }
+
+    // ---------- 고정 무대 ----------
+    function initStages(){
+      const stages = [...document.querySelectorAll('.stage')].map(el=>({
+        el, pin: el.querySelector('.stage-pin'),
+        shots: [...el.querySelectorAll('.stage-shot')],
+        steps: [...el.querySelectorAll('[data-step]')],
+        count: el.querySelector('.stage-count'), active: -1
+      }));
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+      // 화면이 너무 낮거나 움직임을 줄이는 설정이면 고정하지 않고 화면을 차례로 늘어놓는다
+      const flat = ()=> still.matches || window.innerHeight < 560;
+
+      function paint(){
+        ticking = false;
+        const isFlat = flat();
+        document.body.classList.toggle('stages-flat', isFlat);
+        const navH = document.querySelector('.site-nav').offsetHeight;
+        for(const st of stages){
+          if(isFlat){ st.shots.forEach(f=>{ f.style.opacity=''; f.style.zIndex=''; f.firstElementChild.style.transform=''; }); continue; }
+          const r = st.el.getBoundingClientRect();
+          if(r.bottom < -200 || r.top > window.innerHeight + 200) continue;
+          const span = st.el.offsetHeight - st.pin.offsetHeight;
+          const n = st.shots.length;
+          const prog = clamp((navH - r.top) / span, 0, 1);
+          st.el.style.setProperty('--p', prog.toFixed(3));
+          // 화면 하나가 온전히 보이는 구간을 두고, 그 사이에서만 넘어간다
+          const raw = prog * (n - 1), whole = Math.floor(raw);
+          const f = whole + clamp((raw - whole - .3) / .4, 0, 1);
+          st.shots.forEach((fig,i)=>{
+            // 지나간 화면은 제자리에서 옅어지고, 다음 화면은 살짝 크게 깔려 있다가 제 크기로 내려앉는다
+            const d = i - f;
+            const o = d >= 0 ? (d > 1.2 ? 0 : 1) : clamp(1 + d, 0, 1);
+            const z = 1 + clamp(d, 0, 1) * .06;
+            fig.style.opacity = o; fig.style.zIndex = String(100 - i);
+            fig.firstElementChild.style.transform = z === 1 ? '' : `scale(${z.toFixed(4)})`;
+          });
+          const active = clamp(Math.round(f), 0, n - 1);
+          if(active !== st.active){
+            st.active = active;
+            st.steps.forEach((b,i)=> i===active ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'));
+            st.count.textContent = `${active + 1} / ${n}`;
+          }
+        }
+      }
+      let ticking = false;
+      const ask = ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(paint); } };
+      window.addEventListener('scroll', ask, {passive:true});
+      window.addEventListener('resize', ask);
+      still.addEventListener('change', ask);
+      // 설명을 누르면 그 화면이 나오는 위치로 스크롤한다
+      for(const st of stages){
+        st.steps.forEach((b,i)=>b.addEventListener('click', ()=>{
+          if(flat()){ st.shots[i].scrollIntoView({behavior:'smooth', block:'center'}); return; }
+          const navH = document.querySelector('.site-nav').offsetHeight;
+          const span = st.el.offsetHeight - st.pin.offsetHeight;
+          const top = st.el.getBoundingClientRect().top + window.scrollY - navH + span * (i / Math.max(1, st.shots.length - 1));
+          window.scrollTo({top, behavior: still.matches ? 'auto' : 'smooth'});
+        }));
+      }
+      paint();
+    }
+
+    // ---------- 모달 ----------
+    const modal = document.getElementById('case-modal');
+    const modalClose = document.getElementById('modal-close');
+    const el = {
+      title: document.getElementById('case-title'),
+      subtitle: document.getElementById('case-subtitle'),
+      timeline: document.getElementById('case-timeline'),
+      brief: document.getElementById('case-brief'),
+      role: document.getElementById('case-role'),
+      sections: document.getElementById('case-sections'),
+      links: document.getElementById('case-links')
+    };
+
+    let returnFocus;
+    let caseFromHash = false;
+    function openCase(p){
+      if(p.key && location.hash !== '#case-' + p.key){ history.replaceState(null, '', '#case-' + p.key); }
+      returnFocus=document.activeElement;
+      el.title.textContent = p.title;
+      el.subtitle.textContent = p.case?.subtitle || '';
+      el.timeline.textContent = makeTimeline(p);
+      el.brief.textContent = p.case?.brief || '';
+      el.role.textContent = p.case?.role || '';
+
+      // 프로젝트마다 소제목이 다르다
+      el.sections.innerHTML = (p.case?.sections||[]).map(s=>`<section class="case-block"><h4>${s.h}</h4><ul>${s.items.map(i=>`<li>${i}</li>`).join('')}</ul></section>`).join('');
+
+      el.links.innerHTML = (p.case?.links||[]).map(a=>`<a target="_blank" rel="noopener noreferrer" href="${a.href}">${a.label}</a>`).join('');
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+      modal.querySelector('.modal-panel').focus();
+    }
+
+    function closeCase(){
+      if(location.hash.indexOf('#case-') === 0){ history.replaceState(null, '', location.pathname); }
+      modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow=''; returnFocus?.focus();
+    }
+
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeCase(); });
+    modalClose.addEventListener('click', closeCase);
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && modal.getAttribute('aria-hidden')==='false') closeCase(); });
+
+    // ---------- 현재 섹션 aria-current ----------
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const navLinks = [...document.querySelectorAll(".nav-link")];
+    const sectionObserver = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          navLinks.forEach(a=>a.removeAttribute("aria-current"));
+          const active=navLinks.find(a=>a.getAttribute("href")==="#"+e.target.id);
+          if(active) active.setAttribute("aria-current","page");
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    sections.forEach(s=>sectionObserver.observe(s));
+
+    // ---------- 휴대폰 메뉴 ----------
+    const navToggle = document.querySelector('.nav-toggle');
+    const navBox = document.getElementById('nav-links');
+    function setMenu(open){ navBox.classList.toggle('open', open); navToggle.setAttribute('aria-expanded', String(open)); }
+    navToggle.addEventListener('click', ()=>setMenu(!navBox.classList.contains('open')));
+    navBox.addEventListener('click', e=>{ if(e.target.closest('a')) setMenu(false); });
+
+    // ---------- 스무스 스크롤 ----------
+    document.querySelectorAll('.nav-link').forEach(anchor=>{
+      anchor.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = anchor.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if(target) target.scrollIntoView({behavior:'smooth'});
+      });
+    });
+
+    modal.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...modal.querySelectorAll('button,a[href]')];if(e.shiftKey&&(document.activeElement===f[0]||document.activeElement===modal.querySelector('.modal-panel'))){e.preventDefault();f.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus();}});
+    // 초기 렌더
+    renderProjects();
+  </script>
+<script>
+  // ---------- 첫 화면 사진을 누르면 그 프로젝트로 ----------
+  document.querySelectorAll('.hero-shot[data-goto]').forEach(a=>a.addEventListener('click', e=>{
+    const st = [...document.querySelectorAll('.stage')].find(x=>x.querySelector('h3')?.textContent.trim() === a.dataset.goto);
+    if(!st) return;
+    e.preventDefault();
+    window.scrollTo({top: st.getBoundingClientRect().top + scrollY - document.querySelector('.site-nav').offsetHeight + 2});
+  }));
+
+  // ---------- 케이스 주소: #case-hairline, #case-napda 로 들어오면 그 케이스를 연다 ----------
+  function openCaseFromHash(){
+    const m = location.hash.match(/^#case-(\w+)$/); if(!m) return;
+    const p = projects.find(x=>x.key === m[1]); if(!p) return;
+    const st = document.getElementById('stage-' + p.key); if(st) window.scrollTo({top: st.getBoundingClientRect().top + scrollY - 44, behavior:'instant'});
+    openCase(p);
+  }
+  addEventListener('hashchange', openCaseFromHash);
+  addEventListener('load', ()=>setTimeout(openCaseFromHash, 60));
+
+  // ---------- 등장 움직임 ----------
+  (function(){
+    if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // 인트로에서 사진이 커지며 넘어온 경우에는 첫 화면이 이미 보이는 상태로 이어지게, 첫 화면의 등장 움직임을 뺀다
+    const fromIntro = document.referrer.indexOf('https://portfolio-2026-intro.vercel.app') === 0 && !location.hash;
+    const groups = [
+      fromIntro ? [] : [...document.querySelectorAll('.hero h1, .hero-description, .hero-links, .hero-shots')],
+      // 아래쪽 구역은 덩어리째가 아니라 제목, 문단, 줄 하나씩 차례로 나타난다
+      ...[...document.querySelectorAll('main section.band .inner')].map(b=>{
+        const items = [...b.querySelectorAll('h2, .about h3, .about article > p, .steps > li, .ai-list > li, dl.rows > div')];
+        const rest = [...b.children].filter(c=>!items.includes(c) && !items.some(i=>c.contains(i)));
+        return items.concat(rest);
+      }),
+      ...[...document.querySelectorAll('#projects > .inner')].map(b=>[...b.children]),
+      ...[...document.querySelectorAll('.stage-copy')].map(el=>[el])
+    ];
+    const io = new IntersectionObserver(es=>{
+      es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px', threshold:.05});
+    groups.forEach(g=>g.forEach((el,i)=>{
+      const band = el.closest('section.band');
+      const k = band ? [...el.parentElement.children].indexOf(el) : i;
+      if(band) el.classList.add('rv-low');
+      el.classList.add('rv'); el.style.setProperty('--rv-d', Math.min(k,5)*80+'ms'); io.observe(el);
+    }));
+    document.documentElement.classList.add('rv-on');
+    // 혹시 관찰이 늦어도 글이 안 보이는 일은 없게 한다
+    window.addEventListener('load', ()=>setTimeout(()=>{
+      document.querySelectorAll('.rv:not(.in)').forEach(el=>{ const r=el.getBoundingClientRect(); if(r.top<innerHeight && r.bottom>0) el.classList.add('in'); });
+    }, 1200));
+  })();
+</script>
+</body>
+</html>

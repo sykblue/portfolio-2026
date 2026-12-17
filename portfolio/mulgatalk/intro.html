@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소개 · 물가톡</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316a34a'/%3E%3Cpath d='M8 25c0-10 6-17 18-17 0 11-6 17-16 17z' fill='%23fff'/%3E%3Cpath d='M8 25 18 14' stroke='%2315803d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="intro">
+<div id="site-header"></div>
+<header class="page-head"><div class="wrap"><h1>물가톡 소개</h1><p>똑똑한 소비를 돕는 농산물 시장 정보 서비스</p></div></header>
+<main><div class="wrap">
+  <section class="card" style="margin-top:22px"><h3 style="margin-top:0">무엇을 하나요</h3>
+    <p>소매·도매 가격, 지역 특산물, 친환경 농산물 정보를 한곳에 모아 보여 주는 웹 서비스입니다. 품종을 검색하면 가격과 변화를 바로 확인할 수 있어요.</p></section>
+  <section class="card" style="margin-top:16px"><h3 style="margin-top:0">프로젝트 정보</h3>
+    <ul class="timeline">
+      <li><b>기간</b>2024.11.12 ~ 2024.11.27 (약 2주), 배재대학교 팀 프로젝트</li>
+      <li><b>내가 한 일</b>지도 페이지, 카드형 화면, 지역 필터</li>
+      <li><b>사용 기술</b>JavaScript, 카카오맵 API (이 복원본은 Leaflet + OpenStreetMap)</li>
+    </ul></section>
+  <section class="card" style="margin-top:16px"><h3 style="margin-top:0">이 복원본에 대해</h3>
+    <p>배포된 원본은 시세 API 호출이 브라우저에서 막히고 하위 페이지가 비어 있었습니다. 같은 구성과 동작(검색 · 가격 변화 그래프 · 지도와 지역 필터)으로 다시 만들었습니다. 시세는 KAMIS(농산물유통정보) 일일 소매·도매 가격을 서버 함수(/api/kamis)가 대신 불러와 보여 주며, 10분 단위로 갱신됩니다. 인증키는 서버 환경변수에만 있고 화면 코드에는 없습니다. 서버 응답을 받지 못하면 2026-12-03 기준으로 받아 둔 스냅샷을 대신 보여 줍니다.</p>
+    <p><a class="btn ghost" href="../index.html">포트폴리오로 돌아가기</a></p></section>
+  <section class="card" style="margin-top:16px"><h3 style="margin-top:0">사진 출처</h3>
+    <p>품목·요리 사진은 위키미디어 커먼즈의 자유 이용 사진입니다. 일부는 크기를 줄이고 잘라 사용했습니다.</p>
+    <ul style="font-size:13px;color:var(--sub);padding-left:18px;margin:0">
+      <li>배추 · <a href="https://commons.wikimedia.org/wiki/File:Napa_Cabbage.jpg" target="_blank" rel="noopener">Napa Cabbage.jpg</a> · SarKaLay စာကလေး · CC BY-SA 4.0</li>
+      <li>대파 · <a href="https://commons.wikimedia.org/wiki/File:HK_SYP_Best_of_Best_Vegetable_Peking_Welsh_onion_Allium_Aug-2012.JPG" target="_blank" rel="noopener">HK SYP Best of Best Vegetable Peking Welsh onion Allium Aug-2012.JPG</a> · Genmewcaugsa · CC BY-SA 3.0</li>
+      <li>마늘 · <a href="https://commons.wikimedia.org/wiki/File:Peeled_garlic_cloves.jpg" target="_blank" rel="noopener">Peeled garlic cloves.jpg</a> · Fumikas Sagisavas · CC0</li>
+      <li>고추 · <a href="https://commons.wikimedia.org/wiki/File:Korean_Chili_Pepper.jpg" target="_blank" rel="noopener">Korean Chili Pepper.jpg</a> · Nagarazoku · CC BY-SA 2.0</li>
+      <li>양파 · <a href="https://commons.wikimedia.org/wiki/File:Onion_on_White.JPG" target="_blank" rel="noopener">Onion on White.JPG</a> · Colin · CC BY-SA 3.0</li>
+      <li>무 · <a href="https://commons.wikimedia.org/wiki/File:Mu_(Korean_radish).jpg" target="_blank" rel="noopener">Mu (Korean radish).jpg</a> · Ityoppyawit · CC BY-SA 4.0</li>
+      <li>감자 · <a href="https://commons.wikimedia.org/wiki/File:5_смешных_картофелины.jpg" target="_blank" rel="noopener">5 смешных картофелины.jpg</a> · Михаил95 · CC BY-SA 4.0</li>
+      <li>당근 · <a href="https://commons.wikimedia.org/wiki/File:Carrots_at_Ljubljana_Central_Market.JPG" target="_blank" rel="noopener">Carrots at Ljubljana Central Market.JPG</a> · domdomegg · CC BY 4.0</li>
+      <li>사과 · <a href="https://commons.wikimedia.org/wiki/File:Apfel-Fuji.jpg" target="_blank" rel="noopener">Apfel-Fuji.jpg</a> · Superbass · CC BY-SA 4.0</li>
+      <li>배 · <a href="https://commons.wikimedia.org/wiki/File:Pyrus_pyrifolia_fruit_on_tree_PS_2z_LR.jpg" target="_blank" rel="noopener">Pyrus pyrifolia fruit on tree PS 2z LR.jpg</a> · PumpkinSky · CC BY-SA 4.0</li>
+      <li>고등어 · <a href="https://commons.wikimedia.org/wiki/File:Frozen_fresh_mackerel.jpg" target="_blank" rel="noopener">Frozen fresh mackerel.jpg</a> · Fumikas Sagisavas · CC0</li>
+      <li>갈치 · <a href="https://commons.wikimedia.org/wiki/File:A_Box_of_Largehead_hairtail_at_Tsuen_Wan.jpg" target="_blank" rel="noopener">A Box of Largehead hairtail at Tsuen Wan.jpg</a> · Peachyeung316 · CC BY-SA 4.0</li>
+      <li>오징어 · <a href="https://commons.wikimedia.org/wiki/File:Frozen_fresh_squid.jpg" target="_blank" rel="noopener">Frozen fresh squid.jpg</a> · Fumikas Sagisavas · CC0</li>
+      <li>돼지고기 · <a href="https://commons.wikimedia.org/wiki/File:Freshly_prepared_raw_pork_belly_with_red_onions_and_chili_peppers.jpg" target="_blank" rel="noopener">Freshly prepared raw pork belly with red onions and chili peppers.jpg</a> · Shixart1985 · CC BY 2.0</li>
+      <li>소고기 · <a href="https://commons.wikimedia.org/wiki/File:Australisches_Rumpsteak.jpg" target="_blank" rel="noopener">Australisches Rumpsteak.jpg</a> · Alice Wiegand · CC BY-SA 4.0</li>
+      <li>계란 · <a href="https://commons.wikimedia.org/wiki/File:Brown-eggs.jpg" target="_blank" rel="noopener">Brown-eggs.jpg</a> · Photos public domain.com · Public domain</li>
+      <li>배추된장국 · <a href="https://commons.wikimedia.org/wiki/File:Doenjang-guk_1.jpg" target="_blank" rel="noopener">Doenjang-guk 1.jpg</a> · Charles Haynes · CC BY-SA 2.0</li>
+      <li>고등어 무조림 · <a href="https://commons.wikimedia.org/wiki/File:Korean.cuisine-Godeungeo.jorim-01.jpg" target="_blank" rel="noopener">Korean.cuisine-Godeungeo.jorim-01.jpg</a> · by LWY at flickr · CC BY 2.0</li>
+      <li>삼겹살 대파구이 · <a href="https://commons.wikimedia.org/wiki/File:Samgyeopsal-gui.jpg" target="_blank" rel="noopener">Samgyeopsal-gui.jpg</a> · jinsoo jang · CC0</li>
+      <li>감자 양파 볶음 · <a href="https://commons.wikimedia.org/wiki/File:Gamjachaebokkeum.jpg" target="_blank" rel="noopener">Gamjachaebokkeum.jpg</a> · Hyeon-Jeong Suk · CC BY 2.0</li>
+      <li>갈치조림 · <a href="https://commons.wikimedia.org/wiki/File:Galchi-jorim_1.jpg" target="_blank" rel="noopener">Galchi-jorim 1.jpg</a> · lazy fri13th · CC BY 2.0</li>
+      <li>계란말이 · <a href="https://commons.wikimedia.org/wiki/File:Gyeran-mari_1.jpg" target="_blank" rel="noopener">Gyeran-mari 1.jpg</a> · Jens Ohlig · CC BY-SA 2.0</li>
+    </ul>
+    <h3 style="margin:18px 0 6px;font-size:15px">레시피마당 요리 사진 (50종 추가분)</h3>
+    <ul id="recipe-credits" style="font-size:13px;color:var(--sub);padding-left:18px;margin:0"></ul></section>
+</div></main>
+<div id="site-footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/live.js"></script>
+<script src="assets/recipes.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

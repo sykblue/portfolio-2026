@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>물가톡 : 똑똑한 소비를 돕는다</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316a34a'/%3E%3Cpath d='M8 25c0-10 6-17 18-17 0 11-6 17-16 17z' fill='%23fff'/%3E%3Cpath d='M8 25 18 14' stroke='%2315803d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+<header class="hero"><div class="wrap">
+  <p class="k">알기 쉬운 농산물 시장 정보</p>
+  <h1>농산물유통 종합정보시스템 “물가톡”</h1>
+  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="searchBox" type="text" role="combobox" aria-expanded="false" autocomplete="off" placeholder="품종을 입력해주세요.">
+    <div id="sugg" class="sugg"></div>
+  </div>
+  <div class="keys"><span>추천 키워드</span>
+    <button data-keyword="배추">배추</button><button data-keyword="대파">대파</button><button data-keyword="마늘">마늘</button><button data-keyword="고추">고추</button><button data-keyword="고등어">고등어</button><button data-keyword="돼지고기">돼지고기</button><button data-keyword="갈치">갈치</button>
+  </div>
+</div></header>
+<div class="ticker" role="region" aria-label="오늘의 주요 품목 시세"><div class="wrap tk-wrap"><span class="tk-label" id="tk-label">소매</span><div class="tk-view"><div class="tk-track" id="ticker"></div></div></div></div>
+<main><div class="wrap">
+  <div class="modebar">
+    <div class="mb-info"><b>시세 기준일 <span id="asOf">--</span></b><small>KAMIS 농산물유통정보 일일 소매·도매 가격 스냅샷 · 축산물은 하루 전 기준</small></div>
+    <div class="seg" role="radiogroup" aria-label="거래 단위 선택">
+      <button type="button" role="radio" aria-checked="true" data-mode="retail" class="on"><b>소량</b><small>소매 · 1kg 안팎</small></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="wholesale"><b>대량</b><small>도매 · 포대·박스</small></button>
+    </div>
+  </div>
+
+  <h2 class="sec">오늘 관심있는 품목 <span id="modeName">소매</span> 가격은?</h2>
+  <div class="grid2">
+    <section class="card">
+      <span class="badge">내가 많이 찾은 품목</span>
+      <div class="stats">
+        <div class="stat"><small>품목</small><b id="mainItem">--</b></div>
+        <div class="stat"><small id="unitLbl">단위</small><b id="mainUnit" class="sm">--</b></div>
+        <div class="stat"><small>오늘 가격</small><b id="mainPrice">--</b></div>
+        <div class="stat"><small>관심있는 품목이 찾은 횟수</small><b id="searchCount">--</b></div>
+      </div>
+      <div class="kgline" id="kgLine" hidden></div>
+      <img id="mainImg" class="main-img" alt="" width="480" height="360">
+    </section>
+    <section class="card">
+      <div class="hot"><b id="hotName">--</b><strong id="hotPrice">--</strong></div>
+      <small style="color:var(--sub)" id="hotUnit"></small>
+      <div class="chartbox"><canvas id="priceChart" height="150"></canvas></div>
+      <p class="empty" id="noWs" hidden>이 품목은 도매시장 거래가 없어 도매 시세를 집계하지 않아요. 소량(소매)으로 바꿔 확인해 보세요.</p>
+    </section>
+  </div>
+
+  <h2 class="sec">품목별 시세 현황 <small class="unit-note" id="boardNote"></small></h2>
+  <section class="card board">
+    <div class="tabs" id="btabs" role="group" aria-label="분류"></div>
+    <div class="tbl-w"><table class="tbl"><caption class="sr">품목별 시세 현황</caption>
+      <thead><tr><th scope="col">품목</th><th scope="col" id="thUnit">단위</th><th scope="col">오늘</th><th scope="col">전일 대비</th><th scope="col" class="hide-s">전월 대비</th><th scope="col" class="hide-s">전년 대비</th><th scope="col" class="hide-s">1년 추이</th></tr></thead>
+      <tbody id="board"></tbody></table></div>
+  </section>
+
+  <div class="grid2 eq" style="margin-top:20px">
+    <section class="card"><h3 class="ct">전일 대비 많이 오른 품목</h3><ol class="rank" id="rankUp"></ol></section>
+    <section class="card"><h3 class="ct">전일 대비 많이 내린 품목</h3><ol class="rank" id="rankDown"></ol></section>
+  </div>
+
+  <h2 class="sec">유통 단계별 가격 비교 <small class="unit-note">1kg으로 환산한 소매가 vs 도매가</small></h2>
+  <section class="card"><div id="margin"></div><p class="rd-note">소매가는 소비자가 사는 가격, 도매가는 도매시장 거래 단위(포대·박스)를 1kg으로 나눈 값이에요. 단위가 무게가 아닌 품목(포기·마리·개)은 비교에서 빠졌어요.</p></section>
+
+  <h2 class="sec">자주 이용하는 서비스</h2>
+  <div class="svc">
+    <a href="retail.html"><div class="ic">🛒</div><h3>소매가격</h3><p>전국의 소매가격을 한 번에 보여드립니다.</p></a>
+    <a href="wholesale.html"><div class="ic">📦</div><h3>도매가격</h3><p>전국의 도매가격을 한 번에 보여드립니다.</p></a>
+    <a href="recipe.html"><div class="ic">🍳</div><h3>레시피마당</h3><p>56가지 레시피와 2인분 재료비를 오늘 시세로 확인하세요.</p></a>
+  </div>
+</div></main>
+<div id="site-footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/live.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
