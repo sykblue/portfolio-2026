@@ -24,7 +24,8 @@
 ```
 intro/        인트로 페이지
 portfolio/    메인 포트폴리오. api/kamis.js는 물가톡 데모가 쓰는 시세 조회 함수
-guide/        가이드 기준 버전. tools/make_guide.py가 portfolio/를 읽어 만든다
+guide/        가이드 기준 버전. tools/make_guide.py가 guide_source/의 화면 파일과 portfolio/의 그림을 읽어 만든다
+guide_source/ 가이드 기준 버전에만 넣은 변경. 브랜드 문장, 문제 정의와 해결 과정과 성과 세 단계, 기술별 중요도
 tools/        가이드 기준 버전을 만드는 스크립트
 docs/         위임 로그, 최종 프로젝트 기획
 brand.md      한 줄 소개, 단어 3개, 대표 역량, 말투

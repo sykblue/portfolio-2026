@@ -2,6 +2,8 @@
 import io, os, re, sys, shutil, json
 
 SRC, OUT = sys.argv[1], sys.argv[2]
+# 세 번째 값이 있으면 index.html과 site.css는 그 폴더에서 읽는다. 메인 사이트는 그대로 두고 가이드 버전만 바꿀 때 쓴다
+PAGE = sys.argv[3] if len(sys.argv) > 3 else SRC
 URL = "https://portfolio-2026-guide.vercel.app/"
 
 # 1) 폴더 정리: .vercel 연결 정보만 남기고 새로 채운다
@@ -13,10 +15,10 @@ os.makedirs(OUT + "/assets/shots")
 shutil.copytree(SRC + "/assets/logos", OUT + "/assets/logos")
 for f in os.listdir(SRC + "/assets/shots"):
     if f.startswith(("hairline-", "napda-")): shutil.copy(SRC + "/assets/shots/" + f, OUT + "/assets/shots/" + f)
-for f in ("site.css", "favicon.ico"): shutil.copy(SRC + "/" + f, OUT + "/" + f)
+shutil.copy(PAGE + "/site.css", OUT + "/site.css"); shutil.copy(SRC + "/favicon.ico", OUT + "/favicon.ico")
 io.open(OUT + "/vercel.json", "w", encoding="utf-8").write('{ "regions": ["icn1"], "cleanUrls": true }\n')
 
-s = io.open(SRC + "/index.html", encoding="utf-8").read()
+s = io.open(PAGE + "/index.html", encoding="utf-8").read()
 
 def rep(a, b, count=1):
     global s
@@ -29,17 +31,15 @@ def resub(pat, b, flags=re.S):
     assert n == 1, pat[:80]
 
 # 2) 머리말
-rep('content="프론트엔드 개발자 강상윤의 포트폴리오. 냅다, FAIRS, Hairline Lab, 훅컷, 물가톡 프로젝트에서 맡은 화면과 실제로 한 일을 정리했습니다."',
+rep('content="믿을 수 있는 화면을 만드는 프론트엔드 개발자 강상윤의 포트폴리오. 냅다, FAIRS, Hairline Lab, 훅컷, 물가톡에서 왜 만들었고 무엇을 맡았는지 정리했습니다."',
     'content="프론트엔드 개발자 강상윤의 포트폴리오. 1차 Hairline Lab과 2차 냅다를 문제, 판단, 과정, 결과, 배운 점 순서로 정리했습니다."')
-rep('content="냅다, FAIRS, Hairline Lab, 훅컷, 물가톡 프로젝트에서 맡은 화면과 실제로 한 일을 정리했습니다."',
+rep('content="믿을 수 있는 화면을 만듭니다. 냅다, FAIRS, Hairline Lab, 훅컷, 물가톡에서 왜 만들었고 무엇을 맡았는지 정리했습니다."',
     'content="1차 Hairline Lab과 2차 냅다를 문제, 판단, 과정, 결과, 배운 점 순서로 정리했습니다."')
 rep("https://portfolio-2026-mu-eight-37.vercel.app/", URL, 2)
 resub(r'[ \t]*"telephone":"[^"\n]*",\n', '', flags=0)
 rep('      "https://github.com/sykblue",\n      "https://www.linkedin.com/in/%EC%83%81%EC%9C%A4-%EA%B0%95-63304223b/"\n', '      "https://github.com/sykblue"\n')
 
 # 3) 첫 화면: 이름, 직군, 한 줄 소개. 사진은 1차와 2차 프로젝트 화면
-rep('<span>프로젝트 5개에서 화면을 맡았습니다.</span> <span>화면에 필요한 서버와 DB, 배포까지 직접 연결했습니다.</span>',
-    '<span>데이터를 사용자가 바로 이해하는 화면으로 만듭니다.</span> <span>화면에 필요한 서버와 DB, 배포까지 직접 연결했습니다.</span>')
 resub(r'\n\s*<a class="hero-link" href="https://www\.linkedin[^\n]*', '')
 rep('data-goto="FAIRS"><img src="assets/shots/fairs-1-dashboard.jpg" alt="FAIRS 대시보드 화면"', 'data-goto="Hairline Lab"><img src="assets/shots/hairline-1-home.jpg" alt="Hairline Lab 내 대시보드 화면"')
 rep('<img src="assets/shots/hairline-2-analysis.jpg" alt="Hairline Lab 분석 화면"', '<img src="assets/shots/hairline-3-simulation.jpg" alt="Hairline Lab 변화 미리보기 화면"')
@@ -157,6 +157,8 @@ rep("return `<article class=\"stage tile-", "return `<article id=\"stage-${p.key
 rep("container.innerHTML = projects.map((p,i)=>stageTemplate(p,i)).join('');",
     "container.innerHTML = projects.map((p,i)=>stageTemplate(p,i)).join('') + `<article class=\"tile tile-light soon\"><div class=\"inner\"><p class=\"stage-order\">최종 프로젝트</p><h3>준비 중</h3><p class=\"tile-lead\">4차 프로젝트에서 채웁니다.</p></div></article>`;")
 
+rep("      secs.splice(at < 0 ? secs.length : at, 0, {html:block('성과', `<p>${p.phases[2].d}</p>`)});\n", "")
+rep("el.sections.innerHTML = block('문제 정의', `<p>${p.phases[0].d}</p>`) + block('왜 이렇게 만들었나', `<p>${p.phases[1].d}</p>`) + secs.map(s=>s.html).join('') + weights + gallery;", "el.sections.innerHTML = secs.map(s=>s.html).join('') + weights + gallery.replace('<h4>화면</h4>', '<h4>화면 모음</h4>');")
 # 자세히 보기: 주소로도 열리게 하고(#case-hairline, #case-napda), 제목을 가이드 순서에 맞춘다
 rep('<h4>맡은 일</h4><p id="case-role"></p>', '<p id="case-role" hidden></p>')
 rep('      <div id="case-links"></div>', '      <section class="case-block case-linkblock"><h4>6. 링크</h4><div id="case-links"></div></section>')

@@ -80,7 +80,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
 .tile-pair .project-shot,.tile-pair .iframe-container{aspect-ratio:16/10}
 
 /* 고정 무대: 프로젝트 하나가 화면에 고정되고, 스크롤하는 동안 화면과 설명이 바뀐다 */
-.stage{height:calc(100vh + (var(--n) - 1) * 75vh);scroll-margin-top:var(--nav-h)}
+.stage{height:calc(100vh + (var(--n) - 1) * 60vh);scroll-margin-top:var(--nav-h)}
 .stage-pin{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));display:flex;align-items:center;overflow:hidden}
 .stage-grid{width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
 .stage h3{font-size:40px;line-height:1.1;letter-spacing:0}
@@ -321,7 +321,7 @@ body:not(.stages-flat) .stage-steps [aria-current]{padding-left:14px}
 body:not(.stages-flat) .stage-steps [aria-current]::before{transform:scaleY(1)}
 .stage-steps button span{transition:color .3s ease}
 @media (min-width:834px) and (max-height:900px){
-  body:not(.stages-flat) .stage-steps button span{overflow:hidden;max-height:5em;opacity:1;transition:max-height .4s cubic-bezier(.2,.7,.2,1),opacity .3s ease,color .3s ease}
+  body:not(.stages-flat) .stage-steps button span{overflow:hidden;max-height:12em;opacity:1;transition:max-height .4s cubic-bezier(.2,.7,.2,1),opacity .3s ease,color .3s ease}
   body:not(.stages-flat) .stage-steps button:not([aria-current]) span{display:block;max-height:0;opacity:0}
 }
 @keyframes step-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -359,6 +359,54 @@ ul.tile-stack li{display:inline-flex;align-items:center;gap:7px}
 .steps li>.stack-logo svg,.ai-list li>.stack-logo svg{width:17px;height:17px}
 .steps li>b,.steps li>span:not(.stack-logo),.steps li>small,.ai-list li>b,.ai-list li>span:not(.stack-logo),.ai-list li>small{grid-column:2}
 .steps small,.ai-list small{margin-top:6px;padding-left:10px;border-left:2px solid var(--hairline)}
+
+/* 세 단계 아래에 지금 보이는 화면 이름을 한 줄로 적는다 */
+.stage-now{margin-top:12px;padding-top:12px;border-top:1px solid var(--hairline);font-size:13px;line-height:1.4;color:var(--ink-48)}
+.stage-now b{font-weight:600;color:var(--ink-80);margin-right:6px}
+.tile-dark .stage-now{border-top-color:rgba(255,255,255,.16);color:#8a8a8a}
+.tile-dark .stage-now b{color:var(--body-muted)}
+.stages-flat .stage-now{display:none}
+@media(max-width:833px){.stage-now{margin-top:8px;padding-top:0;border-top:0}}
+
+/* 맡은 일 한 줄 */
+.tile-role{margin-top:10px;font-size:14px;line-height:1.43;letter-spacing:-.224px;color:var(--ink-80)}
+.tile-role b{margin-right:8px;color:var(--ink)}
+.tile-dark .tile-role{color:var(--body-muted)}
+.tile-dark .tile-role b{color:#fff}
+@media(max-width:833px){.tile-role{margin-top:6px;font-size:13px}}
+/* 자세히 보기의 화면 모음 */
+.case-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin-top:12px}
+.case-shots.phone{grid-template-columns:repeat(3,minmax(0,1fr))}
+.case-shots figure{margin:0}
+.case-shots img{display:block;width:100%;border:1px solid var(--hairline);border-radius:var(--r-sm)}
+.case-shots figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:var(--ink-80)}
+.case-shots figcaption b{display:block;color:var(--ink)}
+@media(max-width:640px){.case-shots{grid-template-columns:1fr}.case-shots.phone{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 자세히 보기의 기술별 중요도: 핵심, 주요, 보조 순서로 적는다 */
+.case-weights{margin-top:8px}
+.case-weights>div{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--hairline)}
+.case-weights>div:first-child{border-top:0}
+.case-weights dt{font-weight:600;color:var(--ink)}
+.case-weights dt b{display:inline-block;width:44px;font-size:13px;color:var(--ink-48)}
+.case-weights .lv-core dt b{color:var(--primary)}
+.case-weights dd{margin:0;color:var(--ink-80)}
+.case-weights .lv-sub dt,.case-weights .lv-sub dd{color:var(--ink-48)}
+@media(max-width:640px){.case-weights>div{grid-template-columns:1fr}}
+
+/* 휴대폰 폭: 글 판이 길어진 만큼 화면 사진 자리를 위로 올리고, 아주 좁은 폭에서는 글 판을 줄인다 */
+@media(max-width:833px){
+  .stage-view,.stage-phone .stage-view{inset:12px 12px 390px}
+}
+@media(max-width:420px){
+  .stage-grid{padding:10px}
+  .stage-copy{padding:16px}
+  .stage-copy h3{font-size:26px}
+  .stage-copy .tile-lead{font-size:15px}
+  .stage-steps span{font-size:13px}
+  .stage-copy .tile-actions{margin-top:10px}
+  .stage-copy .tile-actions .btn{padding-top:9px;padding-bottom:9px}
+}
 
 /* 가이드 기준 버전에서 더한 것: 대표 역량 3개, 프로젝트 차수 표시, 준비 중 칸 */
 .strengths{padding:0 0 var(--section)}
