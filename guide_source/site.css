@@ -407,3 +407,20 @@ ul.tile-stack li{display:inline-flex;align-items:center;gap:7px}
   .stage-copy .tile-actions{margin-top:10px}
   .stage-copy .tile-actions .btn{padding-top:9px;padding-bottom:9px}
 }
+
+/* 화면 바꾸기: 두 장이 겹쳐 보이지 않게, 앞 화면이 사라진 뒤에 다음 화면이 나타난다 */
+body:not(.stages-flat) .stage-shot{opacity:0;visibility:hidden;transition:opacity .12s ease,visibility 0s .12s}
+body:not(.stages-flat) .stage-shot.on{opacity:1;visibility:visible;transition:opacity .2s ease .12s,visibility 0s .12s}
+@media(prefers-reduced-motion:reduce){.stage-shot{transition:none!important}}
+
+/* 상단: 영어 이름 아래에 메뉴를 한 줄로 둔다. 좁은 폭에서도 접지 않고 그대로 보인다 */
+:root{--nav-h:70px}
+.site-nav .inner{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding-top:9px;padding-bottom:7px}
+.nav-toggle{display:none!important}
+.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:nowrap;gap:0 18px;padding:0;background:none;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{padding:5px 0;font-size:12px;white-space:nowrap}
+/* 첫 화면: 이름보다 직군이 크게 보인다 */
+.hero h1{font-size:clamp(52px,6.6vw,104px);letter-spacing:-.03em}
+@media(max-width:833px){.hero h1{font-size:44px}}
+@media(max-width:420px){.hero h1{font-size:38px}}

@@ -235,7 +235,7 @@ io.open(OUT + "/404.html", "w", encoding="utf-8", newline="").write("""<!DOCTYPE
   <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-  <nav class="site-nav" aria-label="주요 메뉴"><div class="inner"><a class="wordmark" href="/">강상윤</a></div></nav>
+  <nav class="site-nav" aria-label="주요 메뉴"><div class="inner"><a class="wordmark" href="/" lang="en">Sangyun Kang</a></div></nav>
   <main class="notfound"><div class="inner">
     <h1>찾는 페이지가 없습니다.</h1>
     <p>주소가 바뀌었거나 잘못 입력되었습니다. 아래에서 다시 시작해 주세요.</p>
