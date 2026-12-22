@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>강상윤 소개, 프론트엔드 개발자</title>
   <meta name="description" content="프론트엔드 개발자 강상윤을 한 화면으로 소개합니다. 강점 세 가지와 근거가 된 프로젝트, 프로젝트 5개를 정리했습니다.">
-  <link rel="preconnect" href="https://portfolio-2026-mu-eight-37.vercel.app">
-  <link rel="prefetch" href="https://portfolio-2026-mu-eight-37.vercel.app/">
+  <link rel="preconnect" href="https://portfolio-2026-guide.vercel.app">
+  <link rel="prefetch" href="https://portfolio-2026-guide.vercel.app/">
   <link rel="canonical" href="https://portfolio-2026-intro.vercel.app/">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
@@ -31,7 +31,7 @@
     .intro-shot{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:var(--parchment);box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0}
     .intro-shot img{display:block;width:100%;height:auto;animation:shot-scroll 24s cubic-bezier(.6,0,.3,1) 2.4s infinite;will-change:transform}
     /* 포트폴리오 사이트를 위에서부터 한 화면씩 내려 보는 움직임. 마우스를 올리면 멈춘다 */
-    @keyframes shot-scroll{0.00%,11.43%{transform:translateY(-0.0000%)}14.29%,25.71%{transform:translateY(-14.2857%)}28.57%,40.00%{transform:translateY(-28.5714%)}42.86%,54.29%{transform:translateY(-42.8571%)}57.14%,68.57%{transform:translateY(-57.1429%)}71.43%,82.86%{transform:translateY(-71.4286%)}85.71%,97.14%{transform:translateY(-85.7143%)}100%{transform:translateY(0)}}
+    @keyframes shot-scroll{0.00%,13.33%{transform:translateY(-0.0000%)}16.67%,30.00%{transform:translateY(-16.6667%)}33.33%,46.67%{transform:translateY(-33.3333%)}50.00%,63.33%{transform:translateY(-50.0000%)}66.67%,80.00%{transform:translateY(-66.6667%)}83.33%,96.67%{transform:translateY(-83.3333%)}100%{transform:translateY(0)}}
     .intro-shot:hover img,.intro-shot:focus-visible img{animation-play-state:paused}
     .intro-row{margin-top:clamp(24px,3.6vh,44px);padding-top:clamp(18px,2.6vh,28px);border-top:1px solid var(--hairline)}
     .intro-strengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,48px)}
@@ -88,13 +88,13 @@
         <h1 id="intro-title"><span>믿을 수 있는 화면을</span> <span>만드는 개발자입니다.</span></h1>
         <p class="intro-sub">화면의 값은 실제 데이터에서 나오게 하고, 검사를 통과한 코드만 배포합니다.</p>
         <p class="intro-links">
-          <a class="btn" href="https://portfolio-2026-mu-eight-37.vercel.app/">포트폴리오 보기</a>
+          <a class="btn" href="https://portfolio-2026-guide.vercel.app/">포트폴리오 보기</a>
           <a class="intro-link" href="mailto:scpo2887@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%AC%B8%EC%9D%98%5D">scpo2887@gmail.com</a>
           <a class="intro-link" href="https://github.com/sykblue" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a class="intro-link" href="https://www.linkedin.com/in/%EC%83%81%EC%9C%A4-%EA%B0%95-63304223b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </p>
       </div>
-      <a class="intro-shot" href="https://portfolio-2026-mu-eight-37.vercel.app/"><img src="assets/shots/portfolio-scroll.jpg" alt="포트폴리오 사이트 첫 화면" width="1200" height="4725"></a>
+      <a class="intro-shot" href="https://portfolio-2026-guide.vercel.app/"><img src="assets/shots/portfolio-scroll.jpg" alt="포트폴리오 사이트 첫 화면" width="1200" height="4050"></a>
     </section>
 
     <section class="intro-row" aria-label="강점">
@@ -107,12 +107,12 @@
         <li>
           <h2>화면 밖까지 연결</h2>
           <p>사진에서 머리카락 영역을 찾는 Flask 서버를 만들고, 화면과 테스트, 배포까지 혼자 했습니다.</p>
-          <p class="why">근거 <a href="https://portfolio-2026-mu-eight-37.vercel.app/#projects">Hairline Lab</a>, Flask와 MediaPipe, OpenCV</p>
+          <p class="why">근거 <a href="https://portfolio-2026-guide.vercel.app/#projects">Hairline Lab</a>, Flask와 MediaPipe, OpenCV</p>
         </li>
         <li>
           <h2>확인한 뒤 배포</h2>
           <p>문법 검사, 타입 검사, 빌드를 통과한 코드만 운영 사이트에 반영되게 했고, 사용자 흐름 11가지를 자동 테스트로 만들었습니다.</p>
-          <p class="why">근거 <a href="https://portfolio-2026-mu-eight-37.vercel.app/#projects">냅다</a>의 GitHub Actions, Hairline Lab의 Playwright 테스트</p>
+          <p class="why">근거 <a href="https://portfolio-2026-guide.vercel.app/#projects">냅다</a>의 GitHub Actions, Hairline Lab의 Playwright 테스트</p>
         </li>
       </ul>
     </section>
@@ -120,8 +120,8 @@
     <section class="intro-row" aria-labelledby="intro-pj">
       <h2 class="intro-label" id="intro-pj">프로젝트</h2>
       <ul class="intro-projects">
-        <li><a href="https://portfolio-2026-mu-eight-37.vercel.app/#projects"><em>1차 프로젝트</em><b>Hairline Lab</b><span>헤어라인 사진 관찰과 기록 웹앱</span><small>2026.10 ~ 2026.12, 개인</small></a></li>
-        <li><a href="https://portfolio-2026-mu-eight-37.vercel.app/#projects"><em>2차 프로젝트</em><b>냅다</b><span>셀러용 숏폼 광고 훅 제작 서비스</span><small>2026.11, 팀 4명</small></a></li>
+        <li><a href="https://portfolio-2026-guide.vercel.app/#projects"><em>1차 프로젝트</em><b>Hairline Lab</b><span>헤어라인 사진 관찰과 기록 웹앱</span><small>2026.10 ~ 2026.12, 개인</small></a></li>
+        <li><a href="https://portfolio-2026-guide.vercel.app/#projects"><em>2차 프로젝트</em><b>냅다</b><span>셀러용 숏폼 광고 훅 제작 서비스</span><small>2026.11, 팀 4명</small></a></li>
         <li><div class="soon"><em>최종 프로젝트</em><b>준비 중</b><span>4차 프로젝트에서 채웁니다</span></div></li>
       </ul>
       <p class="intro-more"><a href="https://portfolio-2026-mu-eight-37.vercel.app/#projects">FAIRS, 훅컷, 물가톡은 포트폴리오에서 보기</a></p>
@@ -151,14 +151,14 @@
   <script>
     // 포트폴리오로 넘어가기: 사진을 화면 전체로 키운 뒤 이동한다. 좁은 화면과 프로젝트 링크는 서서히 사라진 뒤 이동한다
     (function(){
-      const HOME = 'https://portfolio-2026-mu-eight-37.vercel.app/';
+      const HOME = 'https://portfolio-2026-guide.vercel.app/', MORE = 'https://portfolio-2026-mu-eight-37.vercel.app/';
       const main = document.querySelector('.intro'), shot = document.querySelector('.intro-shot');
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let leaving = false;
       function reset(){ leaving = false; main.classList.remove('leaving'); shot.style.visibility = ''; document.querySelectorAll('.intro-zoom').forEach(z=>z.remove()); }
       addEventListener('pageshow', reset);
       document.addEventListener('click', e=>{
-        const a = e.target.closest('a[href^="' + HOME + '"]');
+        const a = e.target.closest('a[href^="' + HOME + '"], a[href^="' + MORE + '"]');
         if(!a || calm || leaving || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault(); leaving = true;
         const url = a.href, go = ()=>{ location.href = url; };
