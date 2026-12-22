@@ -8,7 +8,7 @@ URL = "https://portfolio-2026-guide.vercel.app/"
 
 # 1) 폴더 정리: .vercel 연결 정보만 남기고 새로 채운다
 for name in os.listdir(OUT):
-    if name in (".vercel", ".gitignore", ".env.local"): continue
+    if name in (".vercel", ".gitignore", ".env.local", ".vercelignore"): continue
     p = os.path.join(OUT, name)
     shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
 os.makedirs(OUT + "/assets/shots")
@@ -16,6 +16,20 @@ shutil.copytree(SRC + "/assets/logos", OUT + "/assets/logos")
 for f in os.listdir(SRC + "/assets/shots"):
     if f.startswith(("hairline-", "napda-")): shutil.copy(SRC + "/assets/shots/" + f, OUT + "/assets/shots/" + f)
 shutil.copy(PAGE + "/site.css", OUT + "/site.css"); shutil.copy(SRC + "/favicon.ico", OUT + "/favicon.ico")
+# 최종 프로젝트 프로토타입: 바로비스/prototype 을 /barobis/ 로 넣는다. 배포된 곳에서는 내 PC의 백엔드를 찾지 않게 한다
+PROTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "바로비스", "prototype")
+os.makedirs(OUT + "/barobis/samples")
+for f in ("mock-receipt-1.png", "mock-receipt-2.png", "samples.js"): shutil.copy(PROTO + "/samples/" + f, OUT + "/barobis/samples/" + f)
+b = io.open(PROTO + "/index.html", encoding="utf-8").read()
+def brep(a, c):
+    global b
+    assert b.count(a) == 1, a[:40]
+    b = b.replace(a, c)
+brep("fetch(API + '/api/health', {signal: AbortSignal.timeout(1500)})", "(/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname) ? fetch(API + '/api/health', {signal: AbortSignal.timeout(1500)}) : Promise.reject())")
+brep("'읽기 도구: 브라우저 안 Tesseract, 백엔드 꺼짐'", "'읽기 도구: 브라우저 안 Tesseract'")
+brep("<title>바로비스 프로토타입</title>", '<title>바로비스 프로토타입, 강상윤</title>\n<meta name="robots" content="noindex">')
+brep('<p class="proto-note"><span>', '<p class="proto-note"><a href="/#stage-barobis" style="color:#fff;text-decoration:underline">포트폴리오로 돌아가기</a><span>')
+io.open(OUT + "/barobis/index.html", "w", encoding="utf-8", newline="").write(b)
 io.open(OUT + "/vercel.json", "w", encoding="utf-8").write('{ "regions": ["icn1"], "cleanUrls": true }\n')
 
 s = io.open(PAGE + "/index.html", encoding="utf-8").read()
@@ -155,7 +169,7 @@ rep("const tones = ['parchment','dark','light','parchment','dark'];", "const ton
 rep('<div class="stage-copy"><h3>${p.title}</h3>', '<div class="stage-copy"><p class="stage-order">${p.order}</p><h3>${p.title}</h3>')
 rep("return `<article class=\"stage tile-", "return `<article id=\"stage-${p.key}\" class=\"stage tile-")
 rep("container.innerHTML = projects.map((p,i)=>stageTemplate(p,i)).join('');",
-    "container.innerHTML = projects.map((p,i)=>stageTemplate(p,i)).join('') + `<article class=\"tile tile-light soon\"><div class=\"inner\"><p class=\"stage-order\">최종 프로젝트</p><h3>준비 중</h3><p class=\"tile-lead\">4차 프로젝트에서 채웁니다.</p></div></article>`;")
+    "container.innerHTML = projects.map((p,i)=>stageTemplate(p,i)).join('') + `<article id=\"stage-barobis\" class=\"tile tile-light soon\"><div class=\"inner\"><p class=\"stage-order\">최종 프로젝트, 준비 중</p><h3>바로비스</h3><p class=\"tile-lead\">장 본 영수증을 찍으면 품목별로 평균 시세와 비교해 주는 서비스입니다. 지금은 기획 단계의 프로토타입이고, 4차 프로젝트에서 완성합니다.</p><p class=\"soon-link\"><a class=\"btn btn-ghost\" href=\"/barobis/\">프로토타입 열어 보기</a></p></div></article>`;")
 
 rep("      secs.splice(at < 0 ? secs.length : at, 0, {html:block('성과', `<p>${p.phases[2].d}</p>`)});\n", "")
 rep("el.sections.innerHTML = block('문제 정의', `<p>${p.phases[0].d}</p>`) + block('왜 이렇게 만들었나', `<p>${p.phases[1].d}</p>`) + secs.map(s=>s.html).join('') + weights + gallery;", "el.sections.innerHTML = secs.map(s=>s.html).join('') + weights + gallery.replace('<h4>화면</h4>', '<h4>화면 모음</h4>');")
@@ -200,7 +214,7 @@ io.open(OUT + "/index.html", "w", encoding="utf-8", newline="").write(s)
 # 8) 스타일 추가
 css = io.open(OUT + "/site.css", encoding="utf-8").read()
 css += """
-/* 가이드 기준 버전에서 더한 것: 대표 역량 3개, 프로젝트 차수 표시, 준비 중 칸 */
+/* 가이드 기준 버전에서 더한 것: 대표 역량 3개, 프로젝트 차수 표시, 최종 프로젝트 칸 */
 .strengths{padding:0 0 var(--section)}
 .strength-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;padding-top:32px;border-top:1px solid var(--hairline)}
 .strength-list h3{font-size:21px;line-height:1.3}
@@ -208,8 +222,9 @@ css += """
 .strength-list small{display:block;margin-top:10px;font-size:13px;color:var(--ink-48)}
 .stage-order{margin-bottom:4px;font-size:14px;line-height:1.43;color:var(--ink-48)}
 .tile-dark .stage-order{color:var(--body-muted)}
-.soon h3{font-size:40px;line-height:1.1;color:var(--ink-48)}
-.soon .tile-lead{margin-top:8px;color:var(--ink-48)}
+.soon h3{font-size:40px;line-height:1.1}
+.soon .tile-lead{margin-top:8px;max-width:640px;font-size:19px;line-height:1.5;color:var(--ink-80)}
+.soon-link{margin-top:24px}
 .case-linkblock #case-links{margin-top:8px}
 .notfound{min-height:calc(100vh - var(--nav-h));display:flex;align-items:center}
 .notfound h1{font-size:clamp(32px,5vw,56px);line-height:1.1}

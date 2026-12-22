@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko" data-p="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>바로비스 프로토타입, 강상윤</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+/* 색은 아래 변수만 바꾸면 된다. 팔레트 세 가지는 후보이고, 고른 뒤 하나만 남긴다. */
+:root{--up:#cf3a2f;--down:#2563c9;--r:12px}
+[data-p=green]{--bg:#f4f6f3;--surface:#fff;--ink:#17211b;--sub:#5f6b63;--line:#dde3dc;--accent:#1c7a4a;--soft:#e6f0e9}
+[data-p=indigo]{--bg:#f5f6f8;--surface:#fff;--ink:#14171c;--sub:#5c6470;--line:#dfe2e8;--accent:#3b3fb8;--soft:#e9eafa}
+[data-p=ink]{--bg:#f3f3f3;--surface:#fff;--ink:#111;--sub:#5e5e5e;--line:#dcdcdc;--accent:#111;--soft:#e9e9e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul{margin:0}ul{padding:0;list-style:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+.proto-note{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;background:var(--ink);color:#fff;font-size:13px;padding:8px 20px;text-align:center}
+.proto-note button{border:1px solid rgba(255,255,255,.5);border-radius:6px;background:none;color:#fff;font-size:12px;padding:3px 9px}
+.proto-note button[aria-pressed=true]{background:#fff;color:#111}
+
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto;padding:0 20px;min-height:56px}
+.logo{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:8px 0;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.logo svg{width:24px;height:24px;color:var(--accent)}
+.top nav button{border:0;background:none;font-size:14px;color:var(--sub);padding:10px 0 10px 18px}
+.top nav button:hover,.logo:hover{color:var(--accent)}
+
+main{max-width:720px;margin:0 auto;padding:28px 20px 72px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.steps i{height:4px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--accent)}
+.step-name{font-size:13px;color:var(--sub);margin-bottom:18px}
+h1{font-size:27px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+h1 .up{color:var(--up)}h1 .down{color:var(--down)}
+.lead{margin-top:8px;color:var(--sub)}
+
+.drop{margin-top:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:210px;border:1.5px dashed var(--accent);border-radius:var(--r);background:var(--soft);text-align:center;padding:24px;cursor:pointer}
+.drop svg{width:36px;height:36px;color:var(--accent);margin-bottom:4px}
+.drop small,.hint{font-size:13px;color:var(--sub)}
+.drop.over{background:var(--surface)}
+.hint{margin-top:10px}
+.btn{display:block;width:100%;min-height:52px;margin-top:16px;border:1px solid var(--accent);border-radius:var(--r);background:var(--accent);color:#fff;font-weight:600}
+.btn.ghost{background:var(--surface);color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:active:not(:disabled){transform:scale(.98)}
+.text-btn{margin-top:14px;border:0;background:none;padding:6px 0;color:var(--sub);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.rule{margin:32px 0 18px;border:0;border-top:1px solid var(--line)}
+h2{font-size:17px;font-weight:700}
+
+.mock{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mock button{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-align:left}
+.mock button:hover{border-color:var(--accent)}
+.mock img{width:44px;height:58px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px;flex:none}
+.mock small{display:block;font-size:12px;color:var(--sub)}
+.mock-dl{margin-top:8px;font-size:13px;color:var(--sub)}
+
+.history li{margin-top:10px;padding:14px 16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.history small{display:block;color:var(--sub);font-size:13px}
+.history .d{font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+
+.read-wrap{margin-top:22px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.read-wrap img{width:120px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.progress{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.reading{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);min-height:150px;padding:4px 14px}
+.reading li{padding:9px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.reading li:first-child{border-top:0}
+.reading li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.raw{margin-top:14px;font-size:13px;color:var(--sub)}
+.raw pre{margin:8px 0 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink);max-height:220px;overflow:auto}
+.err{margin-top:16px;padding:14px 16px;border:1px solid var(--up);border-radius:var(--r);background:var(--surface)}
+
+.items li{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.items .name{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.items .name button{border:0;background:none;color:var(--sub);font-size:13px;text-decoration:underline;padding:4px}
+.fields{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.fields label{font-size:12px;color:var(--sub);min-width:0}
+.fields select,.fields input{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px}
+.fields select:focus,.fields input:focus{border-color:var(--accent);background:var(--surface)}
+.items .none{margin-top:8px;font-size:13px;color:var(--sub)}
+.items .how{margin-top:8px;font-size:13px;color:var(--accent)}
+.items .how.warn{color:var(--up)}
+.reading li.step{color:var(--sub);font-size:13px}
+.reading li.step b{color:var(--ink);font-weight:600}
+
+.bars{margin-top:24px;padding:18px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.bars li{display:grid;grid-template-columns:56px minmax(0,1fr) 52px;align-items:center;gap:10px;padding:7px 0;font-size:14px}
+.track{position:relative;height:16px;background:var(--bg);border-radius:4px}
+.track::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--sub)}
+.bar{position:absolute;top:0;bottom:0;background:var(--up);border-radius:4px}
+.bar.low{background:var(--down)}
+.bars .pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bars-key{margin-top:10px;font-size:12px;color:var(--sub);display:flex;justify-content:space-between}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.rows li:first-child{margin-top:18px}
+.rows small{display:block;color:var(--sub);font-size:13px}
+.rows .d{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.skipped{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.saved{margin-top:12px;font-size:14px;color:var(--accent)}
+.actions{display:grid;gap:0 12px}
+@media(min-width:760px){h1{font-size:34px}main{padding-top:40px}.actions{grid-template-columns:240px 240px}.btn{max-width:260px}.read-wrap{grid-template-columns:180px minmax(0,1fr)}.read-wrap img{width:180px}}
+@media(max-width:420px){.fields{grid-template-columns:1fr 1fr}.fields label:first-child{grid-column:1 / -1}.mock{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.reading li{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<p class="proto-note"><a href="/#stage-barobis" style="color:#fff;text-decoration:underline">포트폴리오로 돌아가기</a><span>프로토타입입니다. 글자는 실제로 읽지만 평균 가격은 예시 값입니다. <b id="engine-note">읽기 도구 확인 중</b></span>
+  <span>색 후보 <button type="button" data-p="green" aria-pressed="true">초록</button> <button type="button" data-p="indigo" aria-pressed="false">남보라</button> <button type="button" data-p="ink" aria-pressed="false">먹색</button></span></p>
+<header class="top"><div class="top-in">
+  <button class="logo" type="button" data-go="start" aria-label="바로비스 홈으로">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9.5 8h5M9.5 12h5"/></svg>바로비스</button>
+  <nav aria-label="메뉴"><button type="button" data-go="start">새 비교</button><button type="button" data-go="history">지난 장보기</button></nav>
+</div></header>
+
+<main>
+  <section class="screen" id="start" aria-labelledby="h-start">
+    <h1 id="h-start">영수증을 찍으면<br>평균 시세와 비교해 드려요</h1>
+    <p class="lead">채소와 과일 품목을 오늘 평균 가격과 비교합니다.</p>
+    <label class="drop" id="drop" for="file">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8h5.4L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="12" cy="12.5" r="3.3"/></svg>
+      <b>영수증 사진 올리기</b><small>눌러서 고르거나 여기로 끌어다 놓기</small>
+    </label>
+    <input type="file" id="file" accept="image/*" hidden>
+    <p class="hint">사진은 이 기기 안에서만 읽고 저장하지 않습니다. 품목과 가격만 남깁니다.</p>
+
+    <h2 style="margin-top:28px">모의 영수증으로 해 보기</h2>
+    <div class="mock">
+      <button type="button" data-mock="0"><img alt="" id="mock-img-0"><span><b>모의 영수증 1</b><small>마늘, 대파, 양파, 사과 외</small></span></button>
+      <button type="button" data-mock="1"><img alt="" id="mock-img-1"><span><b>모의 영수증 2</b><small>배추, 감자, 당근, 바나나 외</small></span></button>
+    </div>
+    <p class="mock-dl">그림 파일로 받아서 직접 올려 볼 수도 있습니다. <a href="samples/mock-receipt-1.png" download>영수증 1</a>, <a href="samples/mock-receipt-2.png" download>영수증 2</a></p>
+    <button class="text-btn" type="button" id="manual">사진 없이 직접 입력하기</button>
+    <hr class="rule">
+    <h2>지난 장보기</h2>
+    <ul class="history" data-history></ul>
+  </section>
+
+  <section class="screen" id="reading" aria-labelledby="h-reading" hidden>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div><p class="step-name">3단계 중 1단계, 올리기</p>
+    <h1 id="h-reading">영수증을 읽고 있어요</h1>
+    <p class="lead" id="reading-status" aria-live="polite">읽을 준비를 하는 중입니다.</p>
+    <div class="read-wrap">
+      <img id="preview" alt="올린 영수증 사진">
+      <div><div class="progress"><i id="bar"></i></div><ul class="reading" id="reading-list"></ul></div>
+    </div>
+    <div class="err" id="read-err" hidden><b>품목을 읽지 못했습니다.</b><p class="hint">사진이 흐리거나 영수증이 아닐 수 있습니다. 다른 사진을 올리거나 직접 입력해 주세요.</p>
+      <div class="actions"><button class="btn" type="button" data-go="start">다시 올리기</button><button class="btn ghost" type="button" id="manual2">직접 입력하기</button></div></div>
+  </section>
+
+  <section class="screen" id="check" aria-labelledby="h-check" hidden>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div><p class="step-name">3단계 중 2단계, 확인</p>
+    <h1 id="h-check">읽은 내용이 맞는지<br>확인해 주세요</h1>
+    <p class="lead">틀린 곳은 바로 고칠 수 있습니다.</p>
+    <ul class="items" id="items"></ul>
+    <button class="text-btn" type="button" id="add">품목 추가</button>
+    <details class="raw" id="raw-wrap" hidden><summary>영수증에서 읽은 글자 그대로 보기</summary><pre id="raw"></pre></details>
+    <button class="btn" type="button" id="compare">이대로 비교하기</button>
+  </section>
+
+  <section class="screen" id="result" aria-labelledby="h-result" hidden>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div><p class="step-name">3단계 중 3단계, 결과</p>
+    <h1 id="h-result"></h1>
+    <p class="lead" id="result-sub"></p>
+    <div class="bars"><ul id="bars"></ul><p class="bars-key"><span>평균보다 쌈</span><span>평균</span><span>평균보다 비쌈</span></p></div>
+    <ul class="rows" id="rows"></ul>
+    <p class="skipped" id="skipped"></p>
+    <div class="actions"><button class="btn" type="button" id="save">저장하기</button><button class="btn ghost" type="button" data-go="start">다른 영수증 비교하기</button></div>
+    <p class="saved" id="saved" aria-live="polite"></p>
+  </section>
+
+  <section class="screen" id="history" aria-labelledby="h-history" hidden>
+    <h1 id="h-history">지난 장보기</h1>
+    <p class="lead">장보기마다 평균과의 차이를 모아 봅니다.</p>
+    <ul class="history" data-history></ul>
+    <p class="hint">프로토타입에서는 이 창을 닫으면 기록이 사라집니다.</p>
+    <button class="btn" type="button" data-go="start">새 영수증 비교하기</button>
+  </section>
+</main>
+
+<script src="samples/samples.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+// 평균 가격은 예시 값이다. 실제 서비스에서는 공공 시세 자료에서 가져온다.
+// u: 양을 적는 단위, per: 평균 가격의 기준 양, alias: 영수증에 적히는 다른 이름
+const AVG = {
+  '마늘':{u:'g',per:100,price:1150,alias:['깐마늘','다진마늘','마늘']},
+  '대파':{u:'단',per:1,price:2900,alias:['대파','흙대파']},
+  '양파':{u:'kg',per:1,price:2300,alias:['양파']},
+  '사과':{u:'개',per:1,price:1700,alias:['사과','부사']},
+  '배추':{u:'포기',per:1,price:4200,alias:['배추','알배기']},
+  '감자':{u:'kg',per:1,price:3600,alias:['감자']},
+  '당근':{u:'g',per:100,price:380,alias:['당근']},
+  '바나나':{u:'송이',per:1,price:3500,alias:['바나나']},
+  '오이':{u:'개',per:1,price:900,alias:['오이','백오이']},
+  '무':{u:'개',per:1,price:2400,alias:['무 ','무우']},
+  '시금치':{u:'단',per:1,price:3200,alias:['시금치']},
+  '배':{u:'개',per:1,price:3100,alias:['신고배']}
+};
+const SKIP = /합\s*계|총\s*액|부가세|과세|면세|결제|카드|현금|받은|거스름|사업자|전화|영수증|감사|매장|일시|승인|포인트|할인/;
+let items = [], rawText = '';
+// 백엔드가 켜져 있으면 사진을 내 PC의 백엔드로 보내 읽는다. 꺼져 있으면 브라우저 안에서 읽는다
+const API = 'http://127.0.0.1:8000';
+let backend = false;
+(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? fetch(API + '/api/health', {signal: AbortSignal.timeout(1500)}) : Promise.reject()).then(r => r.json()).then(j => {
+  backend = !!j.ok;
+  document.querySelector('#engine-note').textContent = `읽기 도구: 백엔드 ${j.engine}, 배운 이름 ${j.learned}개`;
+}).catch(() => { document.querySelector('#engine-note').textContent = '읽기 도구: 브라우저 안 Tesseract'; });
+const history = [{date:'12월 14일', count:5, diff:6}, {date:'12월 7일', count:4, diff:-3}];
+const $ = (s) => document.querySelector(s);
+const won = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
+const sign = (p) => (p > 0 ? '+' : '') + p + '%';
+const cls = (p) => p > 0 ? 'up' : p < 0 ? 'down' : '';
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s => s.hidden = s.id !== id);
+  if (id === 'start' || id === 'history') renderHistory();
+  const h = document.querySelector('#' + id + ' h1'); h.tabIndex = -1; h.focus({preventScroll:true}); scrollTo(0, 0);
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+document.querySelectorAll('.proto-note [data-p]').forEach(b => b.addEventListener('click', () => {
+  document.documentElement.dataset.p = b.dataset.p;
+  document.querySelectorAll('.proto-note [data-p]').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+(window.MOCK_RECEIPTS || []).forEach((src, i) => { const im = $('#mock-img-' + i); if (im) im.src = src; });
+
+function renderHistory(){
+  document.querySelectorAll('[data-history]').forEach(ul => {
+    ul.innerHTML = history.length ? history.map(h => `<li><span><b>${h.date} 장보기</b><small>품목 ${h.count}개</small></span><span class="d ${cls(h.diff)}">${sign(h.diff)}</span></li>`).join('') : '<li>아직 기록이 없습니다.</li>';
+  });
+}
+
+// ----- 영수증 글자에서 품목 뽑기 -----
+function matchItem(name){
+  const n = name.replace(/\s/g, '');
+  for (const [k, v] of Object.entries(AVG)) if (v.alias.some(a => n.includes(a.trim()))) return k;
+  return '';
+}
+function parseAmount(name, key){
+  const m = name.replace(/\s/g, '').match(/(\d+(?:\.\d+)?)(kg|g|개|입|통|단|포기|송이|봉)/i);
+  if (!key) return 1;
+  const u = AVG[key].u;
+  if (!m){
+    // 글자 읽기에서 g를 6이나 9로 잘못 읽는 일이 잦다. 무게로 파는 품목이면 끝자리를 단위로 본다
+    const g = u === 'g' && name.replace(/\s/g, '').match(/(\d{2,4})[69]$/);
+    return g ? parseFloat(g[1]) : u === 'g' ? AVG[key].per : 1;
+  }
+  let v = parseFloat(m[1]); const unit = m[2].toLowerCase();
+  if (u === 'g' && unit === 'kg') v *= 1000;
+  if (u === 'kg' && unit === 'g') v /= 1000;
+  return v;
+}
+function parseReceipt(text){
+  const out = [];
+  for (const line of text.split('\n')){
+    const s = line.trim();
+    if (!s || SKIP.test(s)) continue;
+    // 줄의 맨 끝 숫자 한 덩어리만 가격으로 본다. 이름 안의 숫자(300g 등)와 섞이지 않게 한다
+    const m = s.match(/^(.*?)\s+(\d{1,3}(?:[,.]\s?\d{3})+|\d{3,6})\s*원?$/);
+    if (!m) continue;
+    const price = Number(m[2].replace(/\D/g, ''));
+    const raw = m[1].replace(/[.\-_:|]+$/, '').trim();
+    if (!raw || !/[가-힣]/.test(raw) || price < 100 || price > 500000) continue;
+    const key = matchItem(raw);
+    out.push({raw, match:key, amount:parseAmount(raw, key), price});
+  }
+  return out;
+}
+
+// ----- 읽기: 브라우저 안에서 글자를 읽는다. 사진은 밖으로 보내지 않는다 -----
+async function readImage(src){
+  go('reading');
+  $('#read-err').hidden = true; $('#reading-list').innerHTML = ''; $('#bar').style.width = '0';
+  $('#preview').src = typeof src === 'string' ? src : URL.createObjectURL(src);
+  const status = $('#reading-status');
+  status.textContent = '읽을 준비를 하는 중입니다. 처음에는 조금 걸립니다.';
+  let done = false;
+  if (backend){
+    try {
+      status.textContent = '백엔드에서 사진을 다듬고 글자를 읽는 중입니다.';
+      $('#bar').style.width = '35%';
+      const fd = new FormData();
+      fd.append('image', typeof src === 'string' ? await (await fetch(src)).blob() : src, 'receipt');
+      const res = await fetch(API + '/api/ocr', {method:'POST', body:fd});
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error || '읽기 실패');
+      rawText = j.lines.map(l => l.text).join('\n');
+      items = j.items.map(it => ({raw:it.raw, match:it.match, orig:it.match, price:it.price, how:it.how, unsure:it.unsure || !it.raw, amount:parseAmount(it.raw, it.match) * (it.qty || 1)}));
+      if (j.preview) $('#preview').src = j.preview;
+      // 전처리와 읽기 단계를 그대로 보여 준다
+      $('#reading-list').innerHTML = j.steps.map(st => `<li class="step"><b>${esc(st.name)}</b><span>${esc(st.detail)}</span></li>`).join('');
+      done = true;
+    } catch (e) { console.error(e); status.textContent = '백엔드에서 읽지 못해 브라우저 안에서 다시 읽습니다.'; }
+  }
+  if (!done) try {
+    if (!window.Tesseract) throw new Error('읽기 도구를 불러오지 못했습니다');
+    const worker = await Tesseract.createWorker('kor+eng', 1, { logger: (m) => {
+      if (m.status === 'recognizing text'){ $('#bar').style.width = Math.round(m.progress * 100) + '%'; status.textContent = '글자를 읽는 중입니다. ' + Math.round(m.progress * 100) + '%'; }
+    }});
+    // 영수증은 한 덩어리의 글로 읽게 하고, 품목과 가격 사이의 빈칸을 살린다
+    await worker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+    const { data } = await worker.recognize(await enlarge(src));
+    await worker.terminate();
+    rawText = data.text;
+    items = parseReceipt(rawText);
+  } catch (e) { rawText = ''; items = []; console.error(e); }
+  $('#bar').style.width = '100%';
+  if (!items.length){ status.textContent = '읽기를 마쳤습니다.'; $('#read-err').hidden = false; return; }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (let i = 0; i < items.length; i++){
+    $('#reading-list').insertAdjacentHTML('beforeend', `<li><span>${esc(items[i].raw) || '이름을 읽지 못한 줄'}</span><span>${won(items[i].price)}</span></li>`);
+    status.textContent = `품목 ${i + 1}개를 읽었습니다.`;
+    if (!reduce) await new Promise(r => setTimeout(r, 280));
+  }
+  if (!reduce) await new Promise(r => setTimeout(r, 500));
+  renderItems(); go('check');
+}
+// 작은 글자는 잘 못 읽으므로 가로 1600px로 키워서 읽힌다
+async function enlarge(src){
+  const blob = typeof src === 'string' ? await (await fetch(src)).blob() : src;
+  const bmp = await createImageBitmap(blob);
+  const k = Math.min(3, Math.max(1, 1600 / bmp.width));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height);
+  return c;
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#file').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) readImage(f); });
+const drop = $('#drop');
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => { const f = [...e.dataTransfer.files].find(x => x.type.startsWith('image/')); if (f) readImage(f); });
+document.querySelectorAll('[data-mock]').forEach(b => b.addEventListener('click', () => readImage(window.MOCK_RECEIPTS[b.dataset.mock])));
+const manual = () => { rawText = ''; items = [{raw:'', match:'', amount:1, price:0}]; renderItems(); go('check'); };
+$('#manual').addEventListener('click', manual); $('#manual2').addEventListener('click', manual);
+
+// ----- 확인 -----
+function renderItems(){
+  $('#items').innerHTML = items.map((it, i) => `
+    <li>
+      <div class="name"><span>${esc(it.raw) || '직접 입력한 품목'}</span><button type="button" data-del="${i}">빼기</button></div>
+      <div class="fields">
+        <label>비교할 품목<select data-match="${i}"><option value="">시세 자료 없음</option>${Object.keys(AVG).map(k => `<option${k === it.match ? ' selected' : ''}>${k}</option>`).join('')}</select></label>
+        <label>양${it.match ? ' (' + AVG[it.match].u + ')' : ''}<input type="number" inputmode="decimal" min="0" step="any" value="${it.amount}" data-amount="${i}"${it.match ? '' : ' disabled'}></label>
+        <label>가격 (원)<input type="number" inputmode="numeric" min="0" step="10" value="${it.price}" data-price="${i}"></label>
+      </div>
+      ${!it.raw && it.price ? '<p class="how warn">이름을 읽지 못했습니다. 비교할 품목을 골라 주세요.</p>' : it.unsure ? '<p class="how warn">글자가 흐립니다. 맞게 읽었는지 확인해 주세요.</p>' : it.how === '배운 이름' ? '<p class="how">전에 고친 내용을 기억해 맞췄습니다.</p>' : it.how === '비슷한 이름' ? '<p class="how warn">이름이 조금 달라 비슷한 품목으로 맞췄습니다. 확인해 주세요.</p>' : ''}
+      ${it.match ? '' : '<p class="none">시세 자료가 없는 품목은 비교에서 빠집니다.</p>'}
+    </li>`).join('');
+  $('#compare').disabled = !items.some(it => it.match && it.price > 0 && it.amount > 0);
+  $('#raw-wrap').hidden = !rawText; $('#raw').textContent = rawText;
+}
+$('#items').addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.dataset.match !== undefined){ const it = items[t.dataset.match]; it.match = t.value; it.amount = parseAmount(it.raw, it.match); }
+  if (t.dataset.amount !== undefined) items[t.dataset.amount].amount = Math.max(0, Number(t.value) || 0);
+  if (t.dataset.price !== undefined) items[t.dataset.price].price = Math.max(0, Number(t.value) || 0);
+  renderItems();
+});
+$('#items').addEventListener('click', (e) => { const d = e.target.dataset.del; if (d !== undefined){ items.splice(d, 1); renderItems(); } });
+$('#add').addEventListener('click', () => { items.push({raw:'', match:'', amount:1, price:0}); renderItems(); });
+
+// ----- 결과 -----
+let last = null;
+$('#compare').addEventListener('click', () => {
+  const ok = (it) => it.match && it.price > 0 && it.amount > 0;
+  const used = items.filter(ok).map(it => { const a = AVG[it.match]; const avg = a.price * it.amount / a.per; return {...it, avg, pct: Math.round((it.price - avg) / avg * 100)}; });
+  const skipped = items.filter(it => !ok(it));
+  const paid = used.reduce((s, x) => s + x.price, 0), avg = used.reduce((s, x) => s + x.avg, 0);
+  const pct = Math.round((paid - avg) / avg * 100);
+  last = {count: used.length, diff: pct};
+  $('#h-result').innerHTML = pct === 0 ? '이번 장보기는<br>평균과 같았어요' : `이번 장보기는<br>평균보다 <span class="${cls(pct)}">${Math.abs(pct)}% ${pct > 0 ? '비쌌어요' : '쌌어요'}</span>`;
+  $('#result-sub').textContent = `비교한 ${used.length}개 품목 기준으로 평균보다 ${won(Math.abs(paid - avg))} ${paid >= avg ? '더 냈습니다' : '덜 냈습니다'}.`;
+  const max = Math.max(10, ...used.map(x => Math.abs(x.pct)));
+  $('#bars').innerHTML = used.map(x => { const w = Math.abs(x.pct) / max * 50; return `<li><span>${x.match}</span><span class="track"><span class="bar${x.pct < 0 ? ' low' : ''}" style="${x.pct < 0 ? `right:50%;width:${w}%` : `left:50%;width:${w}%`}"></span></span><span class="pct ${cls(x.pct)}">${sign(x.pct)}</span></li>`; }).join('');
+  $('#rows').innerHTML = used.map(x => `<li><span><b>${x.match} ${x.amount}${AVG[x.match].u}</b><small>내가 산 가격 ${won(x.price)}, 평균 ${won(x.avg)}</small></span><span class="d ${cls(x.pct)}">${sign(x.pct)}</span></li>`).join('');
+  $('#skipped').textContent = skipped.length ? `비교하지 못한 품목 ${skipped.length}개: ${skipped.map(s => s.raw || '직접 입력한 품목').join(', ')}` : '';
+  $('#skipped').hidden = !skipped.length;
+  $('#save').disabled = false; $('#saved').textContent = '';
+  // 확인한 이름과 품목 짝을 백엔드에 보내 배우게 한다. 사진은 보내지 않는다
+  if (backend){
+    const pairs = items.filter(it => it.raw).map(it => ({raw:it.raw, match:it.match}));
+    const fixed = items.filter(it => it.raw && it.orig !== undefined && it.orig !== it.match).length;
+    fetch(API + '/api/learn', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({pairs})})
+      .then(r => r.json()).then(j => { if (fixed) $('#saved').textContent = `고친 품목 ${fixed}개를 배웠습니다. 다음부터는 같은 이름을 바로 맞춥니다.`; document.querySelector('#engine-note').textContent = `읽기 도구: 백엔드 PP-OCRv5 한글, 배운 이름 ${j.learned}개`; })
+      .catch(() => {});
+  }
+  go('result');
+});
+$('#save').addEventListener('click', () => {
+  history.unshift({date:'오늘', ...last}); $('#save').disabled = true;
+  $('#saved').textContent = '저장했습니다. 지난 장보기에서 볼 수 있습니다.';
+});
+renderHistory();
+</script>
+</body>
+</html>

@@ -343,7 +343,7 @@
 
     function renderProjects(){
       container.removeAttribute('aria-busy');
-      container.innerHTML = projects.map((p,i)=>stageTemplate(p,i)).join('') + `<article class="tile tile-light soon"><div class="inner"><p class="stage-order">최종 프로젝트</p><h3>준비 중</h3><p class="tile-lead">4차 프로젝트에서 채웁니다.</p></div></article>`;
+      container.innerHTML = projects.map((p,i)=>stageTemplate(p,i)).join('') + `<article id="stage-barobis" class="tile tile-light soon"><div class="inner"><p class="stage-order">최종 프로젝트, 준비 중</p><h3>바로비스</h3><p class="tile-lead">장 본 영수증을 찍으면 품목별로 평균 시세와 비교해 주는 서비스입니다. 지금은 기획 단계의 프로토타입이고, 4차 프로젝트에서 완성합니다.</p><p class="soon-link"><a class="btn btn-ghost" href="/barobis/">프로토타입 열어 보기</a></p></div></article>`;
       document.querySelectorAll('[data-open-case]').forEach(btn=>{
         btn.addEventListener('click', ()=>openCase(projects[btn.dataset.openCase]));
       });
