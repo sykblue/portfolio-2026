@@ -18,6 +18,7 @@ for f in os.listdir(SRC + "/assets/shots"):
 shutil.copy(PAGE + "/site.css", OUT + "/site.css"); shutil.copy(SRC + "/favicon.ico", OUT + "/favicon.ico")
 # 최종 프로젝트 프로토타입: 바로비스/prototype 을 /barobis/ 로 넣는다. 배포된 곳에서는 내 PC의 백엔드를 찾지 않게 한다
 PROTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "바로비스", "prototype")
+for f in os.listdir(PROTO + "/../shots"): shutil.copy(PROTO + "/../shots/" + f, OUT + "/assets/shots/" + f)
 os.makedirs(OUT + "/barobis/samples")
 for f in ("mock-receipt-1.png", "mock-receipt-2.png", "samples.js"): shutil.copy(PROTO + "/samples/" + f, OUT + "/barobis/samples/" + f)
 b = io.open(PROTO + "/index.html", encoding="utf-8").read()
@@ -162,14 +163,46 @@ napda = set_case(napda, "napda", "2차 프로젝트", [
 napda = napda.replace('role: "제품을 직접 보여 주는 C유형 훅 제작, 화면과 API 연결, 저장소 구조 정리, 프론트 CI/CD 구성"', 'role: "제품을 직접 보여 주는 C유형 훅 영상 제작, 화면과 서버 연결, 프론트 자동 검사와 배포 구성, 저장소 구조 정리"')
 assert "자동 검사와 배포 구성" in napda
 
-s = s[:i0] + "    const projects = [\n      " + hair + ",\n      " + napda + "\n" + s[i1:]
+
+# 최종 프로젝트 바로비스: 프로토타입 단계라는 것을 칸과 케이스에 적는다
+BARO = """{
+        key: "barobis",
+        order: "최종 프로젝트, 프로토타입 단계",
+        title: "바로비스",
+        weights: [{lv:"핵심", name:"JavaScript", why:"영수증 올리기부터 확인, 비교 결과까지 세 단계 화면을 만들었습니다."}, {lv:"핵심", name:"Tesseract.js", why:"사진을 서버로 보내지 않고 브라우저 안에서 글자를 읽습니다."}, {lv:"보조", name:"Flask, OpenCV", why:"내 PC에서만 켜는 읽기 서버입니다. 사진을 다듬고 RapidOCR로 읽습니다. 배포한 사이트에는 연결하지 않았습니다."}],
+        mine: "기획, 화면, 영수증 읽기 시험을 혼자",
+        pick: [0, 2, 3],
+        phases: [{t:"문제 정의", d:"장을 보고 나서도 싸게 샀는지 비싸게 샀는지 알 방법이 없습니다. 가계부는 얼마를 썼는지만 알려 주고, 그 가격이 적당했는지는 알려 주지 않습니다."}, {t:"해결 과정", d:"영수증을 찍으면 품목과 가격을 읽어 평균 시세와 비교하게 했습니다. 틀리게 읽은 품목으로 비교하면 결과 전체를 믿을 수 없어서, 읽은 내용을 사용자가 확인하고 고치는 단계를 가운데에 두었습니다."}, {t:"지금 되는 것", d:"모의 영수증을 올리면 품목과 가격을 읽고, 확인을 거쳐 품목별 차이를 막대로 보여 줍니다. 평균 가격은 아직 예시 값이고, 실제 영수증 사진으로는 정확도를 재지 않았습니다."}],
+        shots: [{src:"assets/shots/barobis-1-start.jpg", t:"시작 화면", d:"영수증 사진을 올리거나 모의 영수증으로 해 볼 수 있습니다"}, {src:"assets/shots/barobis-2-reading.jpg", t:"읽는 중", d:"올린 영수증을 옆에 두고 글자를 읽습니다"}, {src:"assets/shots/barobis-3-check.jpg", t:"읽은 내용 확인", d:"품목, 양, 가격을 보여 주고 틀린 곳을 바로 고치게 합니다"}, {src:"assets/shots/barobis-4-result.jpg", t:"비교 결과", d:"품목마다 평균보다 얼마나 비싸고 쌌는지 막대로 보여 줍니다"}, {src:"assets/shots/barobis-5-history.jpg", t:"지난 장보기", d:"장보기마다 평균과의 차이를 모아 봅니다"}],
+        type: "personal",
+        platform: "web",
+        stack: ["JavaScript","Tesseract.js","Flask","OpenCV"],
+        image: "assets/shots/barobis-1-start.jpg",
+        link: "/barobis/",
+        linkText: "프로토타입 열어 보기",
+        achievements: "장 본 영수증을 찍으면 품목별로 평균 시세와 비교해 주는 서비스입니다. 지금은 기획 단계의 프로토타입이고, 4차 프로젝트에서 완성합니다.",
+        features: "개인 프로젝트입니다. 2026년 12월에 프로토타입을 만들었고, 2027년 1월 4차 프로젝트에서 완성합니다.",
+        case: {
+          subtitle: "개인 프로젝트, 프로토타입 단계",
+          brief: "장 본 영수증을 찍으면 품목과 가격을 읽어, 이번 장보기가 평균 시세보다 얼마나 비쌌는지 보여 주는 서비스입니다. 완성한 서비스가 아니라 화면 흐름과 영수증 읽기를 먼저 시험해 본 프로토타입입니다.",
+          role: "기획, 화면, 영수증 읽기 시험을 혼자 했습니다.",
+          sections: [
+            {h: "1. 문제", items: ["장을 보고 나서도 싸게 샀는지 비싸게 샀는지 알 방법이 없습니다. 가계부는 얼마를 썼는지만 알려 주고, 그 가격이 적당했는지는 알려 주지 않습니다.", "품목별 평균 시세는 공공데이터로 공개되어 있지만, 장 본 사람이 품목마다 직접 찾아 비교하기는 번거롭습니다."]},
+            {h: "2. 내 역할과 판단", items: ["비교 대상은 시세 자료가 있는 채소와 과일로 좁혔습니다. 과자나 음료 같은 가공식품은 시세 자료가 없어 뺐습니다.", "영수증 원본 사진은 저장하지 않기로 했습니다. 카드 번호 일부와 매장 정보가 찍혀 있기 때문입니다. 품목과 가격만 남깁니다.", "읽은 결과는 반드시 사용자가 확인하고 고칠 수 있게 했습니다. 틀리게 읽은 품목으로 비교하면 결과 전체를 믿을 수 없습니다."]},
+            {h: "3. 과정, 지금까지 만든 것", items: ["영수증 올리기, 읽은 내용 확인, 비교 결과로 이어지는 세 단계 화면을 만들었습니다.", "배포한 프로토타입은 사진을 서버로 보내지 않고 브라우저 안에서 Tesseract.js로 글자를 읽습니다.", "내 PC에서만 켜는 읽기 서버도 만들었습니다. 사진의 그림자와 기울기를 OpenCV로 다듬고 RapidOCR로 읽은 뒤, 영수증에 적힌 이름을 시세 품목에 맞춥니다. 사용자가 고친 이름은 저장해 두고 다음부터 먼저 씁니다."]},
+            {h: "4. 결과, 지금 되는 것과 안 되는 것", items: ["모의 영수증 두 장으로 올리기부터 비교 결과까지 이어서 해 볼 수 있습니다.", "평균 가격은 예시 값입니다. 공공데이터 시세는 아직 연결하지 않았습니다.", "시험에 쓴 그림은 실제 영수증이 아니라 마트 영수증 형식을 흉내 내 만든 그림입니다. 실제 영수증 사진으로는 정확도를 재지 않았습니다.", "로그인과 저장은 없습니다. 지난 장보기 화면의 기록은 예시이고 창을 닫으면 사라집니다."]},
+            {h: "5. 다음에 할 것", items: ["화면 전체를 Next.js와 TypeScript로 다시 만듭니다.", "가장 어려운 품목 읽기부터 시험합니다. 영수증의 깐마늘 300g을 시세 자료의 마늘과 잇는 일입니다.", "영수증 20장으로 품목 읽기 정확도를 재고, 직접 써 본 사람 3명에서 5명의 반응을 받습니다."]}
+          ],
+          links: [{href:"/barobis/", label:"프로토타입"}]
+        }
+      }"""
+s = s[:i0] + "    const projects = [\n      " + hair + ",\n      " + napda + ",\n      " + BARO + "\n" + s[i1:]
 
 # 프로젝트 판: 몇 차 프로젝트인지 표시하고, 세 번째 칸은 준비 중
 rep("const tones = ['parchment','dark','light','parchment','dark'];", "const tones = ['parchment','dark','light'];")
 rep('<div class="stage-copy"><h3>${p.title}</h3>', '<div class="stage-copy"><p class="stage-order">${p.order}</p><h3>${p.title}</h3>')
 rep("return `<article class=\"stage tile-", "return `<article id=\"stage-${p.key}\" class=\"stage tile-")
-rep("container.innerHTML = projects.map((p,i)=>stageTemplate(p,i)).join('');",
-    "container.innerHTML = projects.map((p,i)=>stageTemplate(p,i)).join('') + `<article id=\"stage-barobis\" class=\"tile tile-light soon\"><div class=\"inner\"><p class=\"stage-order\">최종 프로젝트, 준비 중</p><h3>바로비스</h3><p class=\"tile-lead\">장 본 영수증을 찍으면 품목별로 평균 시세와 비교해 주는 서비스입니다. 지금은 기획 단계의 프로토타입이고, 4차 프로젝트에서 완성합니다.</p><p class=\"soon-link\"><a class=\"btn btn-ghost\" href=\"/barobis/\">프로토타입 열어 보기</a></p></div></article>`;")
+# 세 번째 칸도 같은 틀로 그린다(바로비스)
 
 rep("      secs.splice(at < 0 ? secs.length : at, 0, {html:block('성과', `<p>${p.phases[2].d}</p>`)});\n", "")
 rep("el.sections.innerHTML = block('문제 정의', `<p>${p.phases[0].d}</p>`) + block('왜 이렇게 만들었나', `<p>${p.phases[1].d}</p>`) + secs.map(s=>s.html).join('') + weights + gallery;", "el.sections.innerHTML = secs.map(s=>s.html).join('') + weights + gallery.replace('<h4>화면</h4>', '<h4>화면 모음</h4>');")
